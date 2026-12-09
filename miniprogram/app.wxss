@@ -1,0 +1,14 @@
+/* ==================== 全局基类 ==================== */
+page { background: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+
+/* 按钮基类 */
+.btn { display: flex; align-items: center; justify-content: center; border: none; letter-spacing: 2rpx; }
+.btn::after { border: none; }
+.btn:active { transform: scale(0.97); opacity: 0.9; }
+
+/* 圆角体系 */
+.rounded-sm { border-radius: 8rpx; }
+.rounded-md { border-radius: 12rpx; }
+.rounded-lg { border-radius: 20rpx; }
+.rounded-xl { border-radius: 24rpx; }
+.rounded-full { border-radius: 48rpx; }

@@ -1,0 +1,422 @@
+<!-- pages/baoyan/baoyan.wxml -->
+<view class="page">
+  <!-- ==================== HERO ==================== -->
+  <view class="hero">
+    <view class="hero-bg">
+      <image class="hero-img" mode="aspectFill" src="https://images.unsplash.com/photo-1562774053-701939374585?w=800&h=600&fit=crop" />
+      <view class="hero-overlay"></view>
+    </view>
+    <view class="hero-content">
+      <text class="hero-kicker">保研全程规划</text>
+      <text class="hero-headline">本校推免资格 · 目标院校录取\n一次搞定</text>
+      <text class="hero-sub">每年超过150万人争夺推免名额——没有专业规划的你在起跑线上就已经落后</text>
+      <view class="hero-cta-row hero-cta-row--dual">
+        <view class="hero-cta" bindtap="showForm">
+          <text class="hero-cta-text">本校推免评估</text>
+          <text class="hero-cta-arrow">→</text>
+        </view>
+        <view class="hero-cta hero-cta--alt" bindtap="showTargetForm">
+          <text class="hero-cta-text">保研院校推荐</text>
+          <text class="hero-cta-arrow">→</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 数据震撼 ==================== -->
+  <view class="stats-section">
+    <view class="stats-intro">
+      <text class="stats-title">保研的竞争真相</text>
+      <text class="stats-sub">推免资格争夺的残酷数据</text>
+    </view>
+    <view class="stats-grid">
+      <view class="stat-card">
+        <text class="stat-num stat-num--in">16万<span class="stat-unit"></span></text>
+        <text class="stat-label">2025年申请推免人数</text>
+        <text class="stat-note">且每年持续增长</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-num stat-num--in">10%~20%<span class="stat-unit">%</span></text>
+        <text class="stat-label">双一流院校保研率</text>
+        <text class="stat-note">普通院校仅1-3%</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-num stat-num--in">70%<span class="stat-unit">%</span></text>
+        <text class="stat-label">因信息不对称错过机会</text>
+        <text class="stat-note">推免窗口期极短</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-num stat-num--in">3-5天<span class="stat-unit">天</span></text>
+        <text class="stat-label">夏令营报名窗口</text>
+        <text class="stat-note">错过等于直接出局</text>
+      </view>
+    </view>
+    <view class="stats-callout">
+      <text class="callout-text">⚠️ 推免资格获取有严格的时间窗口——大三才开始准备已经晚了整整两年</text>
+    </view>
+  </view>
+
+  <!-- ==================== 保研三大痛点 ==================== -->
+  <view class="why-section">
+    <view class="section-label">痛点分析</view>
+    <text class="why-headline">保研路上，你绕不过的坎</text>
+    <view class="why-list">
+      <view class="why-item">
+        <view class="why-num">01</view>
+        <view class="why-body">
+          <text class="why-title">本校推免资格——你不知道的校内规则</text>
+          <text class="why-desc">每个学校推免政策不同，GPA排名、科研竞赛加分、英语要求各有差异。不清楚规则就无法精准发力，努力用错了方向。</text>
+        </view>
+      </view>
+      <view class="why-item">
+        <view class="why-num">02</view>
+        <view class="why-body">
+          <text class="why-title">目标院校选择——信息不对称的盲区</text>
+          <text class="why-desc">全国有推免资格的院校超过300所，每所学校的录取偏好、面试风格、竞争程度天差地别。凭感觉投递等于海投碰运气。</text>
+        </view>
+      </view>
+      <view class="why-item">
+        <view class="why-num">03</view>
+        <view class="why-body">
+          <text class="why-title">科研竞赛补强——时间窗口极短</text>
+          <text class="why-desc">论文发表周期6-18个月，高水平竞赛一年一届。如果大二之前没有规划，到大三申请时简历仍是一片空白。</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 解决方案 ==================== -->
+  <view class="solution-section">
+    <view class="section-label">我们的方案</view>
+    <text class="solution-headline">「求硕·锦伴学」保研双引擎</text>
+    <text class="solution-sub">本校推免评估 + 目标院校推荐 + 1对1全程指导</text>
+
+    <view class="dimension-list">
+      <view class="dim-card" bindtap="showForm">
+        <view class="dim-icon d1">
+          <image class="dim-icon-img" mode="aspectFit" src="https://api.iconify.design/lucide/school.svg?color=%23ffffff&width=40&height=40" />
+        </view>
+        <view class="dim-body">
+          <text class="dim-title">本校推免资格评估</text>
+          <text class="dim-desc">基于庞大数据库，分析你所在学校专业的保研情况。包含历年保研率、推免名额、成绩门槛、科研竞赛加分、英语要求。</text>
+          <view class="dim-tags">
+            <text class="dim-tag">保研率分析</text>
+            <text class="dim-tag">排名分析</text>
+            <text class="dim-tag">资格门槛</text>
+            <text class="dim-tag">补强方案</text>
+          </view>
+          <view class="dim-cta">
+            <text class="dim-cta-text">立即评估 →</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="dim-card" bindtap="showTargetForm">
+        <view class="dim-icon d2">
+          <image class="dim-icon-img" mode="aspectFit" src="https://api.iconify.design/lucide/target.svg?color=%23ffffff&width=40&height=40" />
+        </view>
+        <view class="dim-body">
+          <text class="dim-title">保研院校录取推荐</text>
+          <text class="dim-desc">结合你的GPA、科研、竞赛等背景，AI精准推荐5所匹配院校。含冲/稳/保分层、录取条件分析、申请流程、往届去向。</text>
+          <view class="dim-tags">
+            <text class="dim-tag">冲院校</text>
+            <text class="dim-tag">稳院校</text>
+            <text class="dim-tag">保底院校</text>
+            <text class="dim-tag">往届去向</text>
+          </view>
+          <view class="dim-cta">
+            <text class="dim-cta-text">查看推荐 →</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="dim-card" bindtap="showContactModal">
+        <view class="dim-icon d3">
+          <image class="dim-icon-img" mode="aspectFit" src="https://api.iconify.design/lucide/user-check.svg?color=%23ffffff&width=40&height=40" />
+        </view>
+        <view class="dim-body">
+          <text class="dim-title">1对1保研全程指导</text>
+          <text class="dim-desc">上岸学姐学长全程辅导，从资格获取到院校录取。含夏令营投递策略、导师联系技巧、文书润色、模拟面试。</text>
+          <view class="dim-tags">
+            <text class="dim-tag">夏令营策略</text>
+            <text class="dim-tag">文书润色</text>
+            <text class="dim-tag">模拟面试</text>
+            <text class="dim-tag">导师引荐</text>
+          </view>
+          <view class="dim-cta dim-cta-hot">
+            <text class="dim-cta-text">免费咨询 →</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 成功案例 ==================== -->
+  <view class="cases-section">
+    <view class="section-label">真实案例</view>
+    <text class="cases-headline">他们用规划成功推免</text>
+
+    <view class="case-card">
+      <view class="case-header">
+        <view class="case-avatar">🎓</view>
+        <view class="case-info">
+          <text class="case-name">赵同学 · 推免清华大学</text>
+          <text class="case-tagline">大三上才规划 · 逆袭顶尖名校</text>
+        </view>
+      </view>
+      <text class="case-story">"大三上才发现成绩排名刚好在推免线边缘。紧急加入锦伴学规划，老师帮我分析本专业历年推免数据，制定了半年科研冲刺计划。最终以专业第3名拿到推免资格，夏令营成功拿到清华offer。如果早一点规划，我可以更从容。"</text>
+    </view>
+
+    <view class="case-card">
+      <view class="case-header">
+        <view class="case-avatar">🏆</view>
+        <view class="case-info">
+          <text class="case-name">周同学 · 推免中科院</text>
+          <text class="case-tagline">双非逆袭 · 实习+竞赛双加持</text>
+        </view>
+      </view>
+      <text class="case-story">"双非出身，推免几乎没有竞争优势。锦伴学的规划师帮我重新梳理了竞赛和科研方向，大二下开始针对性准备。全国大学生数学建模国奖+一段中科院实习，让我的简历脱颖而出。最终拿到中科院直接攻读博士资格。"</text>
+    </view>
+  </view>
+
+  <!-- ==================== 服务流程 ==================== -->
+  <view class="flow-section">
+    <view class="section-label">服务流程</view>
+    <text class="flow-headline">三步推免，全程护航</text>
+    <view class="flow-steps">
+      <view class="flow-step">
+        <view class="flow-num">1</view>
+        <text class="flow-title">资格评估</text>
+        <text class="flow-desc">AI分析本校推免历史数据 + 你的个人条件 = 精准推免概率</text>
+      </view>
+      <view class="flow-conn"></view>
+      <view class="flow-step">
+        <view class="flow-num">2</view>
+        <text class="flow-title">院校匹配</text>
+        <text class="flow-desc">基于背景推荐冲/稳/保三档院校，每所附录取条件和申请流程</text>
+      </view>
+      <view class="flow-conn"></view>
+      <view class="flow-step">
+        <view class="flow-num">3</view>
+        <text class="flow-title">全程指导</text>
+        <text class="flow-desc">夏令营投递、文书润色、模拟面试——上岸学长学姐1对1领路</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 底部CTA ==================== -->
+  <view class="cta-section">
+    <view class="cta-banner">
+      <text class="cta-urgency">🔥 夏令营报名季——现在不准备，等大三就晚了</text>
+      <text class="cta-main">别让"不知道该准备什么"\n成为你错失推免的借口</text>
+      <text class="cta-sub">推免规划的黄金窗口在大二上学期。错过这个节点，每一步都更加被动。</text>
+      <view class="cta-btn-wrap">
+        <view class="cta-btn" bindtap="showForm">
+          <text class="cta-btn-icon">🎓</text>
+          <text class="cta-btn-text">免费评估推免概率</text>
+        </view>
+      </view>
+      <text class="cta-trust">已有 2,600+ 保研学子选择锦伴学规划</text>
+    </view>
+  </view>
+
+  <view class="footer-safe"></view>
+</view>
+
+<!-- ==================== 以下模态窗全部保留 ==================== -->
+
+<!-- ========== 本校推免表单弹窗 ========== -->
+<view class="modal-mask {{showFormModal ? 'show' : ''}}" bindtap="hideFormModal"></view>
+<view class="modal-content form-modal {{showFormModal ? 'show' : ''}}">
+  <view class="modal-header"><text class="modal-title">📝 填写个人背景</text><text class="modal-close" bindtap="hideFormModal">×</text></view>
+  <scroll-view class="modal-body" scroll-y>
+    <view class="modal-body-inner">
+      <view class="form-tip"><text>AI将根据你的年级和成绩，定制专属本校推免策略</text></view>
+      <view class="form-item"><text class="form-label">姓名 *</text><input class="form-input" placeholder="请输入你的姓名" value="{{formData.name}}" bindinput="onInputChange" data-field="name" /></view>
+      <view class="form-item"><text class="form-label">所在大学 *</text><input class="form-input" placeholder="如：北京大学、山东大学等" value="{{formData.university}}" bindinput="onInputChange" data-field="university" /></view>
+      <view class="form-item"><text class="form-label">当前专业 *</text><input class="form-input" placeholder="如：计算机科学与技术" value="{{formData.major}}" bindinput="onInputChange" data-field="major" /></view>
+      <view class="form-item"><text class="form-label">当前年级 *</text><picker mode="selector" range="{{gradeOptions}}" bindchange="onGradeChange"><view class="form-picker {{formData.grade ? 'selected' : ''}}"><text>{{formData.grade || '请选择当前年级'}}</text><text class="picker-arrow">▼</text></view></picker></view>
+      <view class="form-item"><text class="form-label">性别 *</text><picker mode="selector" range="{{genderOptions}}" bindchange="onByGenderChange"><view class="form-picker {{formData.gender ? 'selected' : ''}}"><text>{{formData.gender || '请选择性别'}}</text><text class="picker-arrow">▼</text></view></picker></view>
+      <view class="form-item"><text class="form-label">专业成绩排名 *</text><input class="form-input" placeholder="如：前10%、第5/80名" value="{{formData.classRank}}" bindinput="onInputChange" data-field="classRank" /></view>
+      <view class="form-item"><text class="form-label">是否发表论文</text><picker mode="selector" range="{{yesNoOptions}}" bindchange="onByHasPaperChange"><view class="form-picker {{formData.hasPaper === '是' ? 'selected' : ''}}"><text>{{formData.hasPaper || '请选择'}}</text><text class="picker-arrow">▼</text></view></picker></view>
+      <view class="form-item" wx:if="{{formData.hasPaper === '是'}}"><text class="form-label">论文级别</text><picker mode="selector" range="{{paperLevels}}" bindchange="onByPaperLevelChange"><view class="form-picker {{formData.paperLevel ? 'selected' : ''}}"><text>{{formData.paperLevel || '请选择论文级别'}}</text><text class="picker-arrow">▼</text></view></picker></view>
+      <view class="form-item"><text class="form-label">是否有竞赛获奖</text><picker mode="selector" range="{{yesNoOptions}}" bindchange="onByHasCompetitionChange"><view class="form-picker {{formData.hasCompetition === '是' ? 'selected' : ''}}"><text>{{formData.hasCompetition || '请选择'}}</text><text class="picker-arrow">▼</text></view></picker></view>
+      <view class="form-item" wx:if="{{formData.hasCompetition === '是'}}"><text class="form-label">竞赛获奖级别</text><picker mode="selector" range="{{competitionLevels}}" bindchange="onByCompetitionLevelChange"><view class="form-picker {{formData.competitionLevel ? 'selected' : ''}}"><text>{{formData.competitionLevel || '请选择获奖级别'}}</text><text class="picker-arrow">▼</text></view></picker></view>
+      <view class="form-item"><text class="form-label">英语水平</text><picker mode="selector" range="{{englishOptions}}" bindchange="onByEnglishLevelChange"><view class="form-picker {{formData.englishLevel ? 'selected' : ''}}"><text>{{formData.englishLevel || '请选择英语水平'}}</text><text class="picker-arrow">▼</text></view></picker></view>
+      <view class="form-item" wx:if="{{formData.englishLevel}}"><text class="form-label">{{formData.englishLevel}}分数</text><input class="form-input" type="digit" placeholder="{{formData.englishLevel === '雅思' ? '如：6.5' : formData.englishLevel === '托福' ? '如：90' : '如：550'}}" value="{{formData.englishScore}}" bindinput="onByEnglishScoreInput" /></view>
+    </view>
+  </scroll-view>
+  <view class="modal-footer">
+    <button class="submit-btn" bindtap="submitForm">确认生成（消耗 {{pointsConfig.generateCost}} 积分）</button>
+    <text class="form-footer-tip">AI将根据年级和成绩定制专属本校推免策略</text>
+  </view>
+</view>
+
+<!-- ========== 目标院校表单弹窗 ========== -->
+<view class="modal-mask {{showTargetFormModal ? 'show' : ''}}" bindtap="hideTargetFormModal"></view>
+<view class="modal-content form-modal {{showTargetFormModal ? 'show' : ''}}">
+  <view class="modal-header"><text class="modal-title">🎯 填写个人背景</text><text class="modal-close" bindtap="hideTargetFormModal">×</text></view>
+  <scroll-view class="modal-body" scroll-y>
+    <view class="modal-body-inner">
+      <view class="form-tip form-tip-pink"><text>AI将根据你的背景推荐5所匹配院校，仅需填写以下信息</text></view>
+      <view class="form-item"><text class="form-label">姓名 *</text><input class="form-input" placeholder="请输入你的姓名" value="{{targetFormData.name}}" bindinput="onTargetInput" data-field="name" /></view>
+      <view class="form-item"><text class="form-label">所在大学 *</text><input class="form-input" placeholder="如：北京大学、山东大学等" value="{{targetFormData.university}}" bindinput="onTargetInput" data-field="university" /></view>
+      <view class="form-item"><text class="form-label">当前专业 *</text><input class="form-input" placeholder="如：计算机科学与技术" value="{{targetFormData.major}}" bindinput="onTargetInput" data-field="major" /></view>
+      <view class="form-item"><text class="form-label">当前年级 *</text><picker mode="selector" range="{{gradeOptions}}" bindchange="onTargetGrade"><view class="form-picker {{targetFormData.grade ? 'selected' : ''}}"><text>{{targetFormData.grade || '请选择当前年级'}}</text><text class="picker-arrow">▼</text></view></picker></view>
+      <view class="form-item"><text class="form-label">性别 *</text><picker mode="selector" range="{{genderOptions}}" bindchange="onGenderChange"><view class="form-picker {{targetFormData.gender ? 'selected' : ''}}"><text>{{targetFormData.gender || '请选择性别'}}</text><text class="picker-arrow">▼</text></view></picker></view>
+      <view class="form-item"><text class="form-label">专业成绩排名</text><input class="form-input" placeholder="如：前10%、第5/80名" value="{{targetFormData.classRank}}" bindinput="onTargetInput" data-field="classRank" /></view>
+      <view class="form-item"><text class="form-label">是否发表论文</text><picker mode="selector" range="{{yesNoOptions}}" bindchange="onHasPaperChange"><view class="form-picker {{targetFormData.hasPaper === '是' ? 'selected' : ''}}"><text>{{targetFormData.hasPaper || '请选择'}}</text><text class="picker-arrow">▼</text></view></picker></view>
+      <view class="form-item" wx:if="{{targetFormData.hasPaper === '是'}}"><text class="form-label">论文级别</text><picker mode="selector" range="{{paperLevels}}" bindchange="onPaperLevelChange"><view class="form-picker {{targetFormData.paperLevel ? 'selected' : ''}}"><text>{{targetFormData.paperLevel || '请选择论文级别'}}</text><text class="picker-arrow">▼</text></view></picker></view>
+      <view class="form-item"><text class="form-label">是否有竞赛获奖</text><picker mode="selector" range="{{yesNoOptions}}" bindchange="onHasCompetitionChange"><view class="form-picker {{targetFormData.hasCompetition === '是' ? 'selected' : ''}}"><text>{{targetFormData.hasCompetition || '请选择'}}</text><text class="picker-arrow">▼</text></view></picker></view>
+      <view class="form-item" wx:if="{{targetFormData.hasCompetition === '是'}}"><text class="form-label">竞赛获奖级别</text><picker mode="selector" range="{{competitionLevels}}" bindchange="onCompetitionLevelChange"><view class="form-picker {{targetFormData.competitionLevel ? 'selected' : ''}}"><text>{{targetFormData.competitionLevel || '请选择获奖级别'}}</text><text class="picker-arrow">▼</text></view></picker></view>
+      <view class="form-item"><text class="form-label">是否参加过冬令营/夏令营</text><picker mode="selector" range="{{campOptions}}" bindchange="onCampChange"><view class="form-picker {{targetFormData.hasCamp ? 'selected' : ''}}"><text>{{targetFormData.hasCamp || '请选择'}}</text><text class="picker-arrow">▼</text></view></picker></view>
+      <view class="form-item"><text class="form-label">英语水平</text><picker mode="selector" range="{{englishOptions}}" bindchange="onTargetEnglishLevelChange"><view class="form-picker {{targetFormData.englishLevel ? 'selected' : ''}}"><text>{{targetFormData.englishLevel || '请选择英语水平'}}</text><text class="picker-arrow">▼</text></view></picker></view>
+      <view class="form-item" wx:if="{{targetFormData.englishLevel}}"><text class="form-label">{{targetFormData.englishLevel}}分数</text><input class="form-input" type="digit" placeholder="{{targetFormData.englishLevel === '雅思' ? '如：6.5' : targetFormData.englishLevel === '托福' ? '如：90' : '如：550'}}" value="{{targetFormData.englishScore}}" bindinput="onTargetEnglishScoreInput" /></view>
+    </view>
+  </scroll-view>
+  <view class="modal-footer">
+    <button class="submit-btn submit-btn-pink" bindtap="submitTargetForm">确认生成（消耗 {{pointsConfig.generateCost}} 积分）</button>
+    <text class="form-footer-tip">AI将根据你的背景推荐5所目标院校</text>
+  </view>
+</view>
+
+<!-- ========== 进度条弹窗 ========== -->
+<view class="modal-mask {{showProgressModal ? 'show' : ''}}"></view>
+<view class="modal-content progress-modal {{showProgressModal ? 'show' : ''}}">
+  <view class="progress-header"><text class="progress-title">🤖 AI 正在分析...</text></view>
+  <view class="progress-body">
+    <view class="progress-bar-wrap"><view class="progress-bar" style="{{'width:' + progressPercent + '%'}}"></view></view>
+    <text class="progress-percent">{{progressPercent}}%</text>
+    <text class="progress-desc">{{progressText}}</text>
+    <view class="progress-steps-list">
+      <view class="progress-step {{progressPercent >= item.percent ? 'done' : ''}}" wx:for="{{progressSteps}}" wx:key="percent">
+        <text class="step-dot">{{progressPercent >= item.percent ? '✓' : '○'}}</text>
+        <text class="step-label">{{item.text}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- ========== 本校推免结果弹窗 ========== -->
+<view class="modal-mask {{showResultModal ? 'show' : ''}}" bindtap="hideResultModal"></view>
+<view class="modal-content result-modal {{showResultModal ? 'show' : ''}}">
+  <view class="modal-header result-header"><text class="modal-title">📋 本校推免评估报告</text><text class="modal-close" bindtap="hideResultModal">×</text></view>
+  <scroll-view class="result-body" scroll-y>
+    <view class="result-success-tip"><text class="success-title">评估报告生成成功！</text><text class="success-desc">以下为基于你的年级和成绩的个性化评估</text></view>
+    <view class="report-container" wx:if="{{reportContent}}">
+      <view class="report-header"><text class="report-title">{{reportContent.title}}</text><text class="report-time">生成时间：{{reportContent.generateTime}}</text></view>
+      <view class="card-section" wx:if="{{reportContent.assessment}}">
+        <view class="card-sec-header">🎯 综合评估结论</view>
+        <view class="assessment-card">
+          <view class="as-top"><view class="as-verdict {{reportContent.assessment.verdict === '有利' ? 'good' : reportContent.assessment.verdict === '可争取' ? 'medium' : 'hard'}}"><text>{{reportContent.assessment.verdict}}</text></view><view class="as-score"><text class="as-score-num">{{reportContent.assessment.score}}</text><text class="as-score-label">综合评分</text></view></view>
+          <text class="as-summary">{{reportContent.assessment.summary}}</text>
+        </view>
+      </view>
+      <view class="card-section" wx:if="{{reportContent.baoyanOverview}}">
+        <view class="card-sec-header">📊 本专业保研情况</view>
+        <view class="overview-card">
+          <view class="overview-stats"><view class="ov-stat" wx:for="{{reportContent.baoyanOverview.stats}}" wx:key="label"><text class="ov-stat-num">{{item.value}}</text><text class="ov-stat-label">{{item.label}}</text></view></view>
+          <view class="overview-trend" wx:if="{{reportContent.baoyanOverview.trends && reportContent.baoyanOverview.trends.length > 0}}">
+            <text class="trend-title">📈 历年趋势</text>
+            <view class="trend-table"><view class="table-header"><text class="th">年份</text><text class="th">推免名额</text><text class="th">本专业人数</text><text class="th">保研率</text></view><view class="table-body"><view class="table-row" wx:for="{{reportContent.baoyanOverview.trends}}" wx:key="year"><text class="td">{{item.year}}</text><text class="td">{{item.quota}}</text><text class="td">{{item.totalStudents}}</text><text class="td">{{item.rate}}</text></view></view></view>
+          </view>
+          <text class="overview-note">{{reportContent.baoyanOverview.note}}</text>
+        </view>
+      </view>
+      <view class="card-section" wx:if="{{reportContent.gradeAnalysis}}">
+        <view class="card-sec-header">📉 {{reportContent.gradeAnalysis.title}}</view>
+        <view class="grade-analysis-box"><text class="ga-gap">{{reportContent.gradeAnalysis.currentGap}}</text><text class="ga-plan">{{reportContent.gradeAnalysis.improvementPlan}}</text></view>
+      </view>
+      <view class="card-section" wx:if="{{reportContent.remedyPlan}}">
+        <view class="card-sec-header">🔬 {{reportContent.remedyPlan.title}}</view>
+        <view class="remedy-box {{reportContent.remedyPlan.isNeeded ? 'needed' : 'done'}}"><text class="remedy-content">{{reportContent.remedyPlan.content}}</text></view>
+      </view>
+      <view class="card-section" wx:if="{{reportContent.process && reportContent.process.length > 0}}">
+        <view class="card-sec-header">📅 专属行动方案</view>
+        <view class="process-timeline">
+          <view class="process-item" wx:for="{{reportContent.process}}" wx:key="title">
+            <view class="process-line"><view class="process-dot"></view><view class="process-connector" wx:if="{{index < reportContent.process.length - 1}}"></view></view>
+            <view class="process-card"><text class="process-step">{{item.title}}</text><text class="process-time" wx:if="{{item.time}}">⏰ {{item.time}}</text><text class="process-desc">{{item.content}}</text>
+              <view class="process-tips" wx:if="{{item.tips}}"><text class="tips-label">💡 关键提示：</text><text class="tips-text">{{item.tips}}</text></view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="baoyan-cta" bindtap="showContactModal"><text class="cta-text">💬 想要针对个人情况的1对1保研指导？点击联系我们</text><text class="cta-arrow">→</text></view>
+    </view>
+  </scroll-view>
+</view>
+
+<!-- ========== 目标院校结果弹窗 ========== -->
+<view class="modal-mask {{showTargetResultModal ? 'show' : ''}}" bindtap="hideTargetResultModal"></view>
+<view class="modal-content result-modal {{showTargetResultModal ? 'show' : ''}}">
+  <view class="modal-header result-header"><text class="modal-title">🎯 目标院校推荐报告</text><text class="modal-close" bindtap="hideTargetResultModal">×</text></view>
+  <scroll-view class="result-body" scroll-y>
+    <view class="result-success-tip"><text class="success-title">推荐报告生成成功！</text><text class="success-desc">以下为基于你个人背景的院校推荐</text></view>
+    <view class="report-container" wx:if="{{targetReportContent}}">
+      <view class="report-header"><text class="report-title">{{targetReportContent.title}}</text><text class="report-time">生成时间：{{targetReportContent.generateTime}}</text></view>
+      <view class="card-section" wx:if="{{targetReportContent.schools && targetReportContent.schools.length > 0}}">
+        <view class="card-sec-header">🏫 推荐院校（共{{targetReportContent.schools.length}}所）</view>
+        <view class="target-school-card {{item.level === '冲' ? 'rush' : item.level === '保' ? 'safe' : 'steady'}}" wx:for="{{targetReportContent.schools}}" wx:key="name">
+          <view class="ts-top"><view class="ts-info"><text class="ts-name">{{item.name}}</text><text class="ts-code" wx:if="{{item.code}}">{{item.code}}</text></view><view class="ts-level {{item.level === '冲' ? 'rush-tag' : item.level === '保' ? 'safe-tag' : 'steady-tag'}}"><text>{{item.level}}</text><text class="ts-diff">难度 {{item.difficulty || '★★★'}}</text></view></view>
+          <text class="ts-reason">{{item.reason}}</text>
+          <view class="ts-conditions" wx:if="{{item.conditions}}"><text class="ts-sub-title">📋 录取条件</text><text class="ts-cond-text">{{item.conditions}}</text></view>
+          <view class="ts-process" wx:if="{{item.process}}"><text class="ts-sub-title">📝 申请流程</text><text class="ts-proc-text">{{item.process}}</text></view>
+        </view>
+      </view>
+      <view class="card-section" wx:if="{{targetReportContent.alumniSchools && targetReportContent.alumniSchools.length > 0}}">
+        <view class="card-sec-header">👨‍🎓 往届同专业学长学姐保研去向</view>
+        <view class="alumni-list">
+          <view class="alumni-item" wx:for="{{targetReportContent.alumniSchools}}" wx:key="school"><view class="alumni-badge">{{index + 1}}</view><view class="alumni-info"><text class="alumni-school">{{item.school}}</text><text class="alumni-major" wx:if="{{item.major}}">{{item.major}}</text></view><view class="alumni-count" wx:if="{{item.count}}">{{item.count}}人</view></view>
+        </view>
+        <text class="alumni-note" wx:if="{{targetReportContent.alumniNote}}">{{targetReportContent.alumniNote}}</text>
+      </view>
+      <view class="baoyan-cta" bindtap="showContactModal"><text class="cta-text">💬 想要针对个人情况的1对1保研指导？点击联系我们</text><text class="cta-arrow">→</text></view>
+    </view>
+  </scroll-view>
+</view>
+
+<!-- ========== 加微信弹窗 ========== -->
+<view class="modal-mask {{showContactModal ? 'show' : ''}}" bindtap="hideContactModal"></view>
+<view class="modal-content contact-modal {{showContactModal ? 'show' : ''}}">
+  <view class="contact-header"><view class="contact-avatar">👨‍🏫</view><text class="contact-name">保研规划师-王老师</text><text class="contact-title">6年保研辅导经验 · 帮助500+学员成功推免</text></view>
+  <view class="contact-body">
+    <view class="benefit-list">
+      <view class="benefit-item"><text class="benefit-icon">🎁</text><view class="benefit-text"><text class="benefit-title">免费评估</text><text class="benefit-desc">1对1保研资格评估，明确你的推免定位</text></view></view>
+      <view class="benefit-item"><text class="benefit-icon">📞</text><view class="benefit-text"><text class="benefit-title">策略规划</text><text class="benefit-desc">夏令营投递策略、导师联系技巧全指导</text></view></view>
+      <view class="benefit-item"><text class="benefit-icon">📝</text><view class="benefit-text"><text class="benefit-title">文书润色</text><text class="benefit-desc">个人陈述、简历、推荐信全程修改</text></view></view>
+      <view class="benefit-item"><text class="benefit-icon">💰</text><view class="benefit-text"><text class="benefit-title">限时优惠</text><text class="benefit-desc">加微信立减200元，仅限前50名</text></view></view>
+    </view>
+    <view class="urgency-banner"><text class="urgency-text">⚡ 今日仅剩 {{remainingSlots}} 个免费咨询名额</text></view>
+  </view>
+  <view class="contact-footer">
+    <button class="contact-btn" open-type="contact" bindcontact="onContact"><text class="btn-icon">💬</text><text class="btn-text">立即咨询（加微信）</text></button>
+    <text class="contact-tip">点击按钮，在微信客服中获取老师微信号</text>
+  </view>
+  <text class="modal-close contact-close" bindtap="hideContactModal">×</text>
+</view>
+
+<!-- ========== 积分充值弹窗 ========== -->
+<view class="modal-mask {{showRechargeModal ? 'show' : ''}}" bindtap="hideRechargeModal"></view>
+<view class="modal-content recharge-modal {{showRechargeModal ? 'show' : ''}}">
+  <view class="modal-header"><text class="modal-title">💰 积分充值</text><text class="modal-close" bindtap="hideRechargeModal">×</text></view>
+  <view class="modal-body">
+    <view class="recharge-rate"><text class="rate-text">💎 100积分 = 10元</text></view>
+    <view class="recharge-invite-tip"><text class="invite-tip-text">🎫 新用户绑定邀请码可免费获得50积分</text></view>
+    <view class="recharge-preset-list">
+      <view class="preset-item {{rechargeAmount == 100 ? 'active' : ''}}" bindtap="selectRechargePreset" data-amount="100"><text class="preset-points">100积分</text><text class="preset-price">¥10</text></view>
+      <view class="preset-item {{rechargeAmount == 200 ? 'active' : ''}}" bindtap="selectRechargePreset" data-amount="200"><text class="preset-points">200积分</text><text class="preset-price">¥20</text></view>
+      <view class="preset-item {{rechargeAmount == 500 ? 'active' : ''}}" bindtap="selectRechargePreset" data-amount="500"><text class="preset-points">500积分</text><text class="preset-price">¥50</text><text class="preset-tag">推荐</text></view>
+      <view class="preset-item {{rechargeAmount == 1000 ? 'active' : ''}}" bindtap="selectRechargePreset" data-amount="1000"><text class="preset-points">1000积分</text><text class="preset-price">¥100</text></view>
+    </view>
+    <view class="recharge-divider"><view class="divider-line"></view><text class="divider-text">自定义金额</text><view class="divider-line"></view></view>
+    <view class="recharge-custom">
+      <view class="custom-input-wrap"><text class="custom-label">输入积分</text><input class="custom-input" type="digit" placeholder="自定义积分数" value="{{customRechargePoints}}" bindinput="onRechargeCustomInput" /></view>
+      <view class="custom-preview" wx:if="{{customRechargePoints > 0}}"><text class="preview-text">合计：<text class="preview-price">¥{{customRechargePrice}}</text></text></view>
+    </view>
+  </view>
+  <view class="modal-footer">
+    <button class="recharge-btn" bindtap="confirmRecharge" disabled="{{rechargeAmount <= 0}}"><text>确认支付 ¥{{rechargePrice}}</text></button>
+    <text class="recharge-tip">支付后积分立即到账，可用于获取保研分析</text>
+  </view>
+</view>

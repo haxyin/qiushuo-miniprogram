@@ -1,0 +1,121 @@
+<!-- 调剂速配系统 -->
+<view class="page">
+  <view class="hero">
+    <view class="hero-bg"><image class="hero-img" mode="aspectFill" src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&h=600&fit=crop" /><view class="hero-overlay"></view></view>
+    <view class="hero-content">
+      <text class="hero-kicker">调剂速配系统</text>
+      <text class="hero-headline">差几分没过线？\n别慌，还有机会</text>
+      <text class="hero-sub">每年超过30万考生通过调剂上岸。但调剂窗口仅开放2-3天，信息滞后一秒都可能错过理想院校</text>
+      <view class="hero-cta-row"><view class="hero-cta" bindtap="showForm"><text class="hero-cta-text">立即速配</text><text class="hero-cta-arrow">→</text></view></view>
+    </view>
+  </view>
+
+  <view class="stats-section">
+    <view class="stats-intro"><text class="stats-title">调剂的数据真相</text><text class="stats-sub">错过了调剂窗口 = 一年白费</text></view>
+    <view class="stats-grid">
+      <view class="stat-card"><text class="stat-num stat-num--in">30<span class="stat-unit">万</span></text><text class="stat-label">年调剂录取人数</text><text class="stat-note">占总录取人数的30%</text></view>
+      <view class="stat-card"><text class="stat-num stat-num--in">72<span class="stat-unit">h</span></text><text class="stat-label">调剂黄金窗口</text><text class="stat-note">超时等于自动放弃</text></view>
+      <view class="stat-card"><text class="stat-num stat-num--in">500<span class="stat-unit">+</span></text><text class="stat-label">可调剂院校</text><text class="stat-note">手动筛选太慢</text></view>
+      <view class="stat-card"><text class="stat-num stat-num--in">3<span class="stat-unit">倍</span></text><text class="stat-label">速配比手动找更快</text><text class="stat-note">AI实时匹配全国名额</text></view>
+    </view>
+  </view>
+
+  <view class="why-section">
+    <view class="section-label">速配维度</view>
+    <text class="why-headline">AI 三秒匹配全国调剂名额</text>
+    <view class="why-list">
+      <view class="why-item"><view class="why-num">01</view><view class="why-body"><text class="why-title">分数精准匹配</text><text class="why-desc">根据你的初试分数+专业方向，AI 自动筛选历年录取线匹配的院校</text></view></view>
+      <view class="why-item"><view class="why-num">02</view><view class="why-body"><text class="why-title">调剂条件分析</text><text class="why-desc">每所院校的调剂要求、名额数量、复试形式一目了然</text></view></view>
+      <view class="why-item"><view class="why-num">03</view><view class="why-body"><text class="why-title">实时推送订阅</text><text class="why-desc">订阅目标院校，名额一出来秒级推送，不让信息差毁了你</text></view></view>
+    </view>
+  </view>
+
+  <view class="flow-section">
+    <view class="section-label">速配流程</view>
+    <text class="flow-headline">输入分数，三秒出结果</text>
+    <view class="flow-steps">
+      <view class="flow-step"><view class="flow-num">1</view><text class="flow-title">输入分数</text><text class="flow-desc">初试总分+专业+报考类型</text></view>
+      <view class="flow-conn"></view>
+      <view class="flow-step"><view class="flow-num">2</view><text class="flow-title">AI速配</text><text class="flow-desc">匹配上千所院校调剂数据</text></view>
+      <view class="flow-conn"></view>
+      <view class="flow-step"><view class="flow-num">3</view><text class="flow-title">获取方案</text><text class="flow-desc">按匹配度排序的院校清单</text></view>
+    </view>
+  </view>
+
+  <view class="cta-section">
+    <view class="cta-banner">
+      <text class="cta-urgency">⚡ 调剂窗口转瞬即逝——现在速配，提前锁定上岸机会</text>
+      <text class="cta-main">错过调剂\n等于自动二战</text>
+      <text class="cta-sub">早一分钟知道匹配院校，就多一分上岸把握</text>
+      <view class="cta-btn-wrap"><view class="cta-btn" bindtap="showForm"><text class="cta-btn-text">立即速配 · 消耗{{pointsConfig.generateCost}}积分</text></view></view>
+      <text class="cta-trust">已有 800+ 考生通过速配找到调剂方向</text>
+    </view>
+  </view>
+  <view class="footer-safe"></view>
+</view>
+
+<view class="modal-mask {{showFormModal ? 'show' : ''}}" catchtouchmove="preventTouchMove" bindtap="hideFormModal"></view>
+<view class="modal-panel {{showFormModal ? 'show' : ''}}">
+  <view class="mp-bar"><text class="mp-title">📋 输入初试信息</text><text class="mp-close" bindtap="hideFormModal">×</text></view>
+  <scroll-view class="mp-body" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="mp-inner">
+      <view class="form-tip"><text>AI将根据你的分数精准匹配可调剂院校</text></view>
+      <view class="form-item"><text class="form-label">姓名 *</text><input class="form-input" placeholder="请输入姓名" value="{{formData.name}}" bindinput="onInputChange" data-field="name" /></view>
+      <view class="form-item"><text class="form-label">初试总分 *</text><input class="form-input" type="digit" placeholder="如：330" value="{{formData.score}}" bindinput="onInputChange" data-field="score" /></view>
+      <view class="form-item"><text class="form-label">报考专业 *</text><input class="form-input" placeholder="如：控制工程" value="{{formData.major}}" bindinput="onInputChange" data-field="major" /></view>
+      <view class="form-item"><text class="form-label">报考院校</text><input class="form-input" placeholder="第一志愿院校（可选）" value="{{formData.university}}" bindinput="onInputChange" data-field="university" /></view>
+      <view class="form-item"><text class="form-label">报考类型 *</text><picker mode="selector" range="{{degreeOptions}}" bindchange="onDegreeChange"><view class="form-picker {{formData.degreeType ? 'selected' : ''}}"><text>{{formData.degreeType || '请选择学硕/专硕'}}</text><text class="picker-arrow">▼</text></view></picker></view>
+    </view>
+  </scroll-view>
+  <view class="mp-foot"><button class="mp-save" bindtap="submitForm">开始速配（消耗{{pointsConfig.generateCost}}积分）</button></view>
+</view>
+
+<view class="modal-mask {{showProgressModal ? 'show' : ''}}"></view>
+<view class="progress-modal modal-content {{showProgressModal ? 'show' : ''}}">
+  <view class="progress-content"><text class="p-icon">🔍</text><text class="p-title">AI 正在速配</text><text class="p-text">{{progressText}}</text><view class="p-bar"><view class="p-bar-fill" style="{{'width:'+progressPercent+'%'}}"></view></view><text class="p-percent">{{progressPercent}}%</text></view>
+</view>
+
+<view class="modal-mask {{showResultModal ? 'show' : ''}}" bindtap="hideResultModal"></view>
+<view class="modal-content result-modal {{showResultModal ? 'show' : ''}}">
+  <view class="modal-header result-header"><text class="modal-title">📋 调剂速配结果</text><text class="modal-close" bindtap="hideResultModal">×</text></view>
+  <scroll-view class="result-body" scroll-y>
+    <view class="report-container" wx:if="{{reportContent}}">
+      <view class="report-header"><text class="report-title">{{reportContent.title}}</text><text class="report-time">速配时间：{{reportContent.generateTime}}</text></view>
+      <view class="card-section" wx:if="{{reportContent.overallAnalysis}}">
+        <view class="card-sec-header">📋 总体分析</view>
+        <view class="analysis-card"><text class="ana-content">{{reportContent.overallAnalysis}}</text></view>
+      </view>
+      <view class="card-section" wx:if="{{reportContent.schools && reportContent.schools.length > 0}}">
+        <view class="card-sec-header">🏫 匹配调剂院校（共{{reportContent.schools.length}}所）</view>
+        <view class="school-card" wx:for="{{reportContent.schools}}" wx:key="name" wx:for-item="sd">
+          <view class="sc-top"><view class="sc-info"><text class="sc-name">{{sd.name}}</text><text class="sc-code" wx:if="{{sd.majorName}}">{{sd.majorName}}</text></view><text class="sc-tag {{sd.recommendationLevel === '保' ? 'tag-safe' : sd.recommendationLevel === '冲' ? 'tag-challenge' : 'tag-steady'}}">{{sd.recommendationLevel || '稳'}} · {{sd.matchRate || 'N/A'}}</text></view>
+          <view class="sc-reason" wx:if="{{sd.requirements}}"><text class="sc-reason-label">📋 调剂要求</text><text class="sc-reason-text">{{sd.requirements}}</text></view>
+          <view class="sc-reason" wx:if="{{sd.contactInfo}}"><text class="sc-reason-label">📞 联系方式</text><text class="sc-reason-text">{{sd.contactInfo}}</text></view>
+        </view>
+      </view>
+      <view class="card-section" wx:if="{{reportContent.strategy}}">
+        <view class="card-sec-header">📅 调剂策略</view>
+        <view class="analysis-card"><text class="ana-content">{{reportContent.strategy}}</text></view>
+      </view>
+      <view class="card-section" wx:if="{{reportContent.notes}}">
+        <view class="card-sec-header">⚠️ 注意事项</view>
+        <view class="analysis-card"><text class="ana-content">{{reportContent.notes}}</text></view>
+      </view>
+    </view>
+    <view class="baoyan-cta" bindtap="showContactModal"><text class="cta-text">💬 需要1对1调剂指导？点击联系我们</text><text class="cta-arrow">→</text></view>
+  </scroll-view>
+</view>
+
+<view class="modal-mask {{showContactModal ? 'show' : ''}}" bindtap="hideContactModal"></view>
+<view class="modal-content contact-modal {{showContactModal ? 'show' : ''}}">
+  <view class="contact-header"><view class="contact-avatar">👨‍🏫</view><text class="contact-name">调剂指导老师</text><text class="contact-title">8年调剂辅导经验</text></view>
+  <view class="contact-body">
+    <view class="benefit-list">
+      <view class="benefit-item"><text class="benefit-icon">🎯</text><view class="benefit-text"><text class="benefit-title">实时速配</text><text class="benefit-desc">全国调剂名额实时更新</text></view></view>
+      <view class="benefit-item"><text class="benefit-icon">📞</text><view class="benefit-text"><text class="benefit-title">投递指导</text><text class="benefit-desc">简历润色+导师联系话术</text></view></view>
+    </view>
+    <view class="urgency-banner"><text class="urgency-text">⚡ 今日仅剩 {{remainingSlots}} 个免费咨询名额</text></view>
+  </view>
+  <view class="contact-footer"><button class="contact-btn" open-type="contact" bindcontact="onContact"><text class="btn-icon">💬</text><text class="btn-text">立即咨询（加微信）</text></button><text class="contact-tip">获取老师微信号</text></view>
+  <text class="modal-close contact-close" bindtap="hideContactModal">×</text>
+</view>

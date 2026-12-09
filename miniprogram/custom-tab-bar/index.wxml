@@ -1,0 +1,19 @@
+<view class="tab-bar">
+  <view
+    class="tab-item {{selected === index ? 'active' : ''}}"
+    wx:for="{{list}}"
+    wx:key="pagePath"
+    wx:for-index="index"
+    data-index="{{index}}"
+    data-path="{{item.pagePath}}"
+    bindtap="switchTab"
+  >
+    <image
+      class="tab-icon"
+      mode="aspectFit"
+      src="{{selected === index ? item.selectedIconPath : item.iconPath}}"
+    />
+    <text class="tab-label">{{item.text}}</text>
+    <view class="tab-line" wx:if="{{selected === index}}"></view>
+  </view>
+</view>

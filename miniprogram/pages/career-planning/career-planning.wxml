@@ -1,0 +1,392 @@
+<!-- 大学生生涯规划 -->
+<view class="page">
+  <!-- ==================== HERO 英雄区 ==================== -->
+  <view class="hero">
+    <view class="hero-bg">
+      <image class="hero-img" mode="aspectFill" src="https://images.unsplash.com/photo-1523050854058-8df9010c077f?w=800&h=600&fit=crop" />
+      <view class="hero-overlay"></view>
+    </view>
+    <view class="hero-content">
+      <text class="hero-kicker">给高考后的家长</text>
+      <text class="hero-headline">考进大学只是起点\n四年之后才是真正的较量</text>
+      <text class="hero-sub">每年1200万大学生毕业 — 没有规划的那群人，毕业那天就开始掉队</text>
+      <view class="hero-cta-row hero-cta-row--dual">
+        <view class="hero-cta" bindtap="showForm">
+          <text class="hero-cta-text">AI推荐专业</text>
+          <text class="hero-cta-arrow">→</text>
+        </view>
+        <view class="hero-cta hero-cta--alt" bindtap="showContactModal">
+          <text class="hero-cta-text">咨询规划师</text>
+          <text class="hero-cta-arrow">→</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 数据震撼区 ==================== -->
+  <view class="stats-section">
+    <view class="stats-intro">
+      <text class="stats-title">你看不到的真相</text>
+      <text class="stats-sub">教育部公开数据背后的残酷现实</text>
+    </view>
+    <view class="stats-grid">
+      <view class="stat-card">
+        <text class="stat-num {{statsIn ? 'stat-num--in' : ''}}">1200<span class="stat-unit">万</span></text>
+        <text class="stat-label">2025年应届毕业生</text>
+        <text class="stat-note">是2000年的12倍</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-num {{statsIn ? 'stat-num--in' : ''}}">48<span class="stat-unit">%</span></text>
+        <text class="stat-label">认为自己"专业不对口"</text>
+        <text class="stat-note">毕业后从事非本专业工作</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-num {{statsIn ? 'stat-num--in' : ''}}">6.1<span class="stat-unit">个月</span></text>
+        <text class="stat-label">应届生平均求职时长</text>
+        <text class="stat-note">无规划者甚至超过1年</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-num {{statsIn ? 'stat-num--in' : ''}}">3.8<span class="stat-unit">倍</span></text>
+        <text class="stat-label">有规划者起薪优势</text>
+        <text class="stat-note">生涯规划群体的薪资领先</text>
+      </view>
+    </view>
+    <view class="stats-callout">
+      <text class="callout-text">⚠️ 80%的大学生在大三才开始思考未来 — 而此时已经落后了整整3年</text>
+    </view>
+  </view>
+
+  <!-- ==================== 为什么需要规划 ==================== -->
+  <view class="why-section">
+    <view class="section-label">痛点分析</view>
+    <text class="why-headline">大学四年，孩子将面临什么？</text>
+    <view class="why-list">
+      <view class="why-item">
+        <view class="why-num">01</view>
+        <view class="why-body">
+          <text class="why-title">大一的迷茫期</text>
+          <text class="why-desc">刚从高考解放，突然失去目标。60%的新生第一学期成绩大幅下滑，挂科重修成为大一常态。</text>
+        </view>
+      </view>
+      <view class="why-item">
+        <view class="why-num">02</view>
+        <view class="why-body">
+          <text class="why-title">大二的专业困惑</text>
+          <text class="why-desc">对专业缺乏认知，不知道自己适合什么方向。转专业门槛高，跨考难度大，一步错步步被动。</text>
+        </view>
+      </view>
+      <view class="why-item">
+        <view class="why-num">03</view>
+        <view class="why-body">
+          <text class="why-title">大三的焦虑爆发</text>
+          <text class="why-desc">考研/考公/就业/留学四线作战，什么都想抓什么都抓不住。没有前期积累，简历空空如也。</text>
+        </view>
+      </view>
+      <view class="why-item">
+        <view class="why-num">04</view>
+        <view class="why-body">
+          <text class="why-title">大四的残酷现实</text>
+          <text class="why-desc">别人手握3个offer挑挑拣拣，你的孩子还在海投简历。差距不是大四拉开的，是四年前就开始的。</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 解决方案 ==================== -->
+  <view class="solution-section">
+    <view class="section-label">我们的方案</view>
+    <text class="solution-headline">「求硕·锦伴学」四维生涯规划体系</text>
+    <text class="solution-sub">专为大一到大四学生设计的全程陪伴式规划方案</text>
+
+    <view class="dimension-list">
+      <view class="dim-card">
+        <view class="dim-icon d1">
+          <image class="dim-icon-img" mode="aspectFit" src="https://api.iconify.design/lucide/target.svg?color=%23ffffff&width=40&height=40" />
+        </view>
+        <view class="dim-body">
+          <text class="dim-title">学业导航</text>
+          <text class="dim-desc">从选课策略到GPA管理，从专业分流到双学位规划。每学期量身定制学习目标，确保绩点始终在线。</text>
+          <view class="dim-tags">
+            <text class="dim-tag">GPA提升</text>
+            <text class="dim-tag">选课指导</text>
+            <text class="dim-tag">学业预警</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="dim-card">
+        <view class="dim-icon d2">
+          <image class="dim-icon-img" mode="aspectFit" src="https://api.iconify.design/lucide/briefcase.svg?color=%23ffffff&width=40&height=40" />
+        </view>
+        <view class="dim-body">
+          <text class="dim-title">职业探索</text>
+          <text class="dim-desc">霍兰德测评 + 行业导师1对1访谈 + 名企参访。大二前明确职业方向，拒绝盲目考研考公。</text>
+          <view class="dim-tags">
+            <text class="dim-tag">职业测评</text>
+            <text class="dim-tag">名企参访</text>
+            <text class="dim-tag">导师对谈</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="dim-card">
+        <view class="dim-icon d3">
+          <image class="dim-icon-img" mode="aspectFit" src="https://api.iconify.design/lucide/award.svg?color=%23ffffff&width=40&height=40" />
+        </view>
+        <view class="dim-body">
+          <text class="dim-title">竞争力打造</text>
+          <text class="dim-desc">比赛、科研、实习、证书全链路规划。大二暑假开始积累硬核经历，毕业时简历甩同龄人三条街。</text>
+          <view class="dim-tags">
+            <text class="dim-tag">竞赛辅导</text>
+            <text class="dim-tag">科研入门</text>
+            <text class="dim-tag">名企实习</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="dim-card">
+        <view class="dim-icon d4">
+          <image class="dim-icon-img" mode="aspectFit" src="https://api.iconify.design/lucide/map.svg?color=%23ffffff&width=40&height=40" />
+        </view>
+        <view class="dim-body">
+          <text class="dim-title">升学/就业出口规划</text>
+          <text class="dim-desc">保研/考研/留学/考公/名企就业，五条路径提前布局。每条路径制定三年时间轴，不走弯路。</text>
+          <view class="dim-tags">
+            <text class="dim-tag">保研评估</text>
+            <text class="dim-tag">考研规划</text>
+            <text class="dim-tag">留学策略</text>
+            <text class="dim-tag">就业内推</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 成功案例 ==================== -->
+  <view class="cases-section">
+    <view class="section-label">真实案例</view>
+    <text class="cases-headline">他们从迷茫走向清晰</text>
+
+    <view class="case-card">
+      <view class="case-header">
+        <view class="case-avatar">🎓</view>
+        <view class="case-info">
+          <text class="case-name">张同学 · 华中科技大学</text>
+          <text class="case-tagline">大一入规划，大四直接保研清华</text>
+        </view>
+      </view>
+      <text class="case-story">"高考结束后我很迷茫，不知道大学该怎么过。大一开始跟着锦伴学的规划走，每学期都有清晰目标。大二进实验室发论文，大三暑假拿到清华夏令营优营资格。如果没有这四年的规划，我不可能走到今天。"</text>
+    </view>
+
+    <view class="case-card">
+      <view class="case-header">
+        <view class="case-avatar">💼</view>
+        <view class="case-info">
+          <text class="case-name">李同学 · 武汉大学</text>
+          <text class="case-tagline">大三才规划，从焦虑到拿下字节offer</text>
+        </view>
+      </view>
+      <text class="case-story">"大三才发现自己简历一片空白，考研又没有方向。加入规划后，老师帮我快速梳理竞争力短板，半年内补了两段实习+一个竞赛。秋招拿到3个offer，最终去了字节跳动。如果大一开始规划，我本可以走得更远。"</text>
+    </view>
+
+    <view class="case-card">
+      <view class="case-header">
+        <view class="case-avatar">🌍</view>
+        <view class="case-info">
+          <text class="case-name">王同学 · 浙江大学</text>
+          <text class="case-tagline">从双非到浙大，翻身靠的是提前规划</text>
+        </view>
+      </view>
+      <text class="case-story">"高考失利去了双非，但妈妈帮我在高考后报了规划。从入学第一天就知道要冲保研。大一大二稳住绩点，大二暑假科研竞赛双管齐下。最终成功推免到浙江大学。规划让我在起跑线落后时，依然跑赢了大多数人。"</text>
+    </view>
+  </view>
+
+  <!-- ==================== 对比区域 ==================== -->
+  <view class="compare-section">
+    <text class="compare-headline">有规划 vs 无规划：四年后的差距</text>
+    <view class="compare-grid">
+      <view class="compare-col bad">
+        <text class="compare-col-title">❌ 没有规划</text>
+        <view class="compare-items">
+          <text class="compare-item">· GPA勉强过线，挂科重修</text>
+          <text class="compare-item">· 简历一片空白，只有基础课</text>
+          <text class="compare-item">· 大三才开始焦虑未来方向</text>
+          <text class="compare-item">· 海投200份简历，面试寥寥</text>
+          <text class="compare-item">· 起薪5k-8k，看不到上升空间</text>
+        </view>
+      </view>
+      <view class="compare-vs">VS</view>
+      <view class="compare-col good">
+        <text class="compare-col-title">✅ 有规划</text>
+        <view class="compare-items">
+          <text class="compare-item">· GPA专业前20%，奖学金稳定</text>
+          <text class="compare-item">· 2段名企实习+1个科研项目</text>
+          <text class="compare-item">· 大二已明确保研/留学目标</text>
+          <text class="compare-item">· 秋招精准投递，3-5个offer</text>
+          <text class="compare-item">· 起薪12k-25k，晋升通道清晰</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 服务流程 ==================== -->
+  <view class="flow-section">
+    <view class="section-label">服务流程</view>
+    <text class="flow-headline">加入流程，简单四步</text>
+    <view class="flow-steps">
+      <view class="flow-step">
+        <view class="flow-num">1</view>
+        <text class="flow-title">家长咨询</text>
+        <text class="flow-desc">添加规划师微信，沟通孩子情况与家庭期望</text>
+      </view>
+      <view class="flow-conn"></view>
+      <view class="flow-step">
+        <view class="flow-num">2</view>
+        <text class="flow-title">综合评估</text>
+        <text class="flow-desc">性格测评+专业分析+家庭资源盘点，出具诊断报告</text>
+      </view>
+      <view class="flow-conn"></view>
+      <view class="flow-step">
+        <view class="flow-num">3</view>
+        <text class="flow-title">定制方案</text>
+        <text class="flow-desc">四维规划方案：学业+职业+竞赛+升学，落实到每学期</text>
+      </view>
+      <view class="flow-conn"></view>
+      <view class="flow-step">
+        <view class="flow-num">4</view>
+        <text class="flow-title">全程陪跑</text>
+        <text class="flow-desc">每月1次复盘调整，每学期1次规划更新，陪伴大学四年</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 底部CTA ==================== -->
+  <view class="cta-section">
+    <view class="cta-banner">
+      <text class="cta-urgency">🔥 今日仅剩 {{remainingSlots}} 个免费咨询名额</text>
+      <text class="cta-main">别让孩子用四年时间\n去验证"顺其自然"是错误的</text>
+      <text class="cta-sub">大学生涯规划的黄金窗口只有高考后的这个暑假。错过这个时间点，每一步都更加被动。</text>
+      <view class="cta-btn-wrap">
+        <view class="cta-btn" bindtap="showContactModal">
+          <text class="cta-btn-icon">💬</text>
+          <text class="cta-btn-text">立即免费咨询 · 获取规划方案</text>
+        </view>
+      </view>
+      <text class="cta-trust">已有3,200+家庭选择锦伴学生涯规划</text>
+    </view>
+  </view>
+
+  <view class="footer-safe"></view>
+</view>
+
+<!-- ========== 联系我们弹窗 ========== -->
+<view class="modal-mask {{showContactModal ? 'show' : ''}}" bindtap="hideContactModal"></view>
+<view class="modal-content contact-modal {{showContactModal ? 'show' : ''}}">
+  <view class="contact-header">
+    <view class="contact-avatar">👨‍🏫</view>
+    <text class="contact-name">生涯规划师-陈老师</text>
+    <text class="contact-title">8年大学生涯规划经验 · 帮助2000+学生精准定位</text>
+  </view>
+  <view class="contact-body">
+    <view class="benefit-list">
+      <view class="benefit-item">
+        <text class="benefit-icon">🎁</text>
+        <view class="benefit-text">
+          <text class="benefit-title">免费诊断</text>
+          <text class="benefit-desc">1对1分析孩子情况，出具大学四年规划建议</text>
+        </view>
+      </view>
+      <view class="benefit-item">
+        <text class="benefit-icon">📊</text>
+        <view class="benefit-text">
+          <text class="benefit-title">专业测评</text>
+          <text class="benefit-desc">霍兰德职业兴趣+MBTI人格双测评，科学选方向</text>
+        </view>
+      </view>
+      <view class="benefit-item">
+        <text class="benefit-icon">🗺️</text>
+        <view class="benefit-text">
+          <text class="benefit-title">路径规划</text>
+          <text class="benefit-desc">保研/考研/留学/就业/考公五条路径，哪条最适合？</text>
+        </view>
+      </view>
+      <view class="benefit-item">
+        <text class="benefit-icon">💰</text>
+        <view class="benefit-text">
+          <text class="benefit-title">限时福利</text>
+          <text class="benefit-desc">加微信即送《大学四年规划手册》电子版</text>
+        </view>
+      </view>
+    </view>
+    <view class="urgency-banner">
+      <text class="urgency-text">⚡ 今日仅剩 {{remainingSlots}} 个免费咨询名额</text>
+    </view>
+  </view>
+  <view class="contact-footer">
+    <button class="contact-btn" open-type="contact" bindcontact="onContact">
+      <text class="btn-icon">💬</text>
+      <text class="btn-text">立即咨询（加微信）</text>
+    </button>
+    <text class="contact-tip">点击按钮，在微信客服中获取老师微信号</text>
+  </view>
+  <text class="modal-close contact-close" bindtap="hideContactModal">×</text>
+</view>
+
+<!-- ========== AI推荐专业表单弹窗 ========== -->
+<view class="modal-mask {{showFormModal ? 'show' : ''}}" catchtouchmove="preventTouchMove" bindtap="hideFormModal"></view>
+<view class="modal-panel {{showFormModal ? 'show' : ''}}">
+  <view class="mp-bar">
+    <text class="mp-title">🤖 AI推荐大学专业</text>
+    <text class="mp-close" bindtap="hideFormModal">×</text>
+  </view>
+  <scroll-view class="mp-body" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="mp-inner">
+      <view class="form-tip"><text>AI将根据孩子的情况，推荐最适合的大学和专业方向</text></view>
+      <view class="form-item"><text class="form-label">孩子姓名 *</text><input class="form-input" placeholder="请输入姓名" value="{{formData.name}}" bindinput="onInputChange" data-field="name" /></view>
+      <view class="form-item"><text class="form-label">高考预估分数 *</text><input class="form-input" type="digit" placeholder="如：580" value="{{formData.score}}" bindinput="onInputChange" data-field="score" /></view>
+      <view class="form-item"><text class="form-label">所在省份</text><input class="form-input" placeholder="如：山东" value="{{formData.province}}" bindinput="onInputChange" data-field="province" /></view>
+      <view class="form-item"><text class="form-label">兴趣方向 *</text><input class="form-input" placeholder="如：计算机、医学、金融、文学" value="{{formData.interests}}" bindinput="onInputChange" data-field="interests" /></view>
+      <view class="form-item"><text class="form-label">擅长科目 *</text><input class="form-input" placeholder="如：数学、物理、英语" value="{{formData.strengths}}" bindinput="onInputChange" data-field="strengths" /></view>
+      <view class="form-item"><text class="form-label">期望城市</text><input class="form-input" placeholder="如：北京、上海或省内" value="{{formData.preferCity}}" bindinput="onInputChange" data-field="preferCity" /></view>
+      <view class="form-item"><text class="form-label">偏好院校类型</text><picker mode="selector" range="{{preferTypeOptions}}" bindchange="onTypeChange"><view class="form-picker {{formData.preferType ? 'selected' : ''}}"><text>{{formData.preferType || '请选择'}}</text><text class="picker-arrow">▼</text></view></picker></view>
+      <view class="form-item"><text class="form-label">学费预算</text><picker mode="selector" range="{{budgetOptions}}" bindchange="onBudgetChange"><view class="form-picker {{formData.budget ? 'selected' : ''}}"><text>{{formData.budget || '请选择'}}</text><text class="picker-arrow">▼</text></view></picker></view>
+    </view>
+  </scroll-view>
+  <view class="mp-foot">
+    <button class="mp-save" bindtap="submitForm">开始分析（消耗{{pointsConfig.generateCost}}积分）</button>
+  </view>
+</view>
+
+<!-- ========== 进度弹窗 ========== -->
+<view class="modal-mask {{showProgressModal ? 'show' : ''}}"></view>
+<view class="modal-content progress-modal {{showProgressModal ? 'show' : ''}}">
+  <view class="progress-content">
+    <text class="p-icon">🤖</text>
+    <text class="p-title">AI 正在分析</text>
+    <text class="p-text">{{progressText}}</text>
+    <view class="p-bar"><view class="p-bar-fill" style="{{'width:'+progressPercent+'%'}}"></view></view>
+    <text class="p-percent">{{progressPercent}}%</text>
+  </view>
+</view>
+
+<!-- ========== 推荐结果弹窗 ========== -->
+<view class="modal-mask {{showResultModal ? 'show' : ''}}" bindtap="hideResultModal"></view>
+<view class="modal-content result-modal {{showResultModal ? 'show' : ''}}">
+  <view class="modal-header result-header">
+    <text class="modal-title">📋 AI推荐报告</text>
+    <text class="modal-close" bindtap="hideResultModal">×</text>
+  </view>
+  <scroll-view class="result-body" scroll-y>
+    <view class="report-container" wx:if="{{reportContent}}">
+      <view class="report-header">
+        <text class="report-title">{{reportContent.title}}</text>
+        <text class="report-time">生成时间：{{reportContent.generateTime}}</text>
+      </view>
+      <view class="report-html"><text>{{reportContent.summary}}</text></view>
+    </view>
+    <view class="baoyan-cta" bindtap="showContactModal">
+      <text class="cta-text">💬 想要1对1填报指导？点击咨询规划师</text>
+      <text class="cta-arrow">→</text>
+    </view>
+  </scroll-view>
+</view>

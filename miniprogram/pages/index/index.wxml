@@ -1,0 +1,67 @@
+<!-- pages/home/home.wxml -->
+<view class="page">
+  <view class="brand">
+    <text class="brand-name">求硕<text class="brand-dot">·</text>锦伴学</text>
+    <view class="brand-line"></view>
+    <text class="brand-sub">大学生成长工作坊</text>
+  </view>
+
+  <view class="top-row">
+    <view class="tcard {{loaded ? 'tcard--in' : ''}}" wx:for="{{topCards}}" wx:key="id" bindtap="goTopCard" data-route="{{item.route}}" style="animation-delay:{{item.delay}}ms;">
+      <view class="tcard-tag-hot" wx:if="{{item.tagHot}}">{{item.tag}}</view>
+      <view class="tcard-icon" style="background:{{item.iconBg}};">
+        <image class="tcard-icon-img" mode="aspectFit" src="{{item.iconUrl}}" />
+      </view>
+      <text class="tcard-name">{{item.name}}</text>
+      <text class="tcard-desc">{{item.desc}}</text>
+      <view class="tcard-link" wx:if="{{item.route}}">
+        <text class="tcard-link-text">进入</text>
+        <image class="tcard-link-arrow" mode="aspectFit" src="https://api.iconify.design/lucide/arrow-right.svg?color=%23ffffff&width=18&height=18" />
+      </view>
+    </view>
+  </view>
+
+  <view class="kaoyan-zone">
+    <view class="zone-head">
+      <view class="zone-head-bar"></view>
+      <text class="zone-head-title">考研专区</text>
+    </view>
+    <view class="kaoyan-list">
+      <view class="kaoyan-item {{loaded ? 'kaoyan-item--in' : ''}}" wx:for="{{kaoyanChildren}}" wx:key="subId" wx:for-index="index" bindtap="goKaoyanSub" data-route="{{item.route}}" style="animation-delay:{{index * 60}}ms;">
+        <view class="kaoyan-color-bar" style="background:{{item.colorBar}};"></view>
+        <view class="kitem-icon">
+          <image class="kitem-icon-img" mode="aspectFit" src="{{item.iconUrl}}" />
+        </view>
+        <view class="kitem-body">
+          <view class="kitem-name-row">
+            <text class="kitem-name">{{item.name}}</text>
+            <text class="kitem-tag" wx:if="{{item.tag}}">{{item.tag}}</text>
+          </view>
+          <text class="kitem-desc">{{item.desc}}</text>
+        </view>
+        <image class="kitem-arrow" mode="aspectFit" src="https://api.iconify.design/lucide/chevron-right.svg?color=%23667eea&width=32&height=32" />
+      </view>
+    </view>
+  </view>
+
+  <view class="modules-zone">
+    <view class="zone-head">
+      <view class="zone-head-bar"></view>
+      <text class="zone-head-title">更多项目</text>
+    </view>
+    <view class="mod-wrap">
+      <view class="mod-item" wx:for="{{modules}}" wx:key="id" bindtap="goModule">
+        <view class="mod-icon">
+          <image class="mod-icon-img" mode="aspectFit" src="{{item.iconUrl}}" />
+        </view>
+        <text class="mod-item-name">{{item.name}}</text>
+        <text class="mod-badge">开发中</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="page-footer">
+    <view class="footer-line"></view>
+    <text class="footer-text">求硕伴学 · 让每一个梦想都有路径</text>
+  </view>
+</view>

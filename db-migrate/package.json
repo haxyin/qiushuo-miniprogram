@@ -1,0 +1,12 @@
+{
+  "name": "db-migrate",
+  "version": "1.0.0",
+  "description": "跨 APPID 云开发数据库迁移脚本",
+  "main": "migrate.js",
+  "scripts": {
+    "migrate": "node migrate.js"
+  },
+  "dependencies": {
+    "@cloudbase/node-sdk": "latest"
+  }
+}

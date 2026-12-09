@@ -1,0 +1,10 @@
+{
+  "name": "aiplan",
+  "version": "1.0.0",
+  "description": "AI生成考研规划云函数",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "node-fetch": "^2.6.7"
+  }
+}

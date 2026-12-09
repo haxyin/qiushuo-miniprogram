@@ -1,0 +1,149 @@
+<!-- 上岸概率测评 -->
+<view class="page">
+  <view class="hero">
+    <view class="hero-bg"><image class="hero-img" mode="aspectFill" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=600&fit=crop" /><view class="hero-overlay"></view></view>
+    <view class="hero-content">
+      <text class="hero-kicker">AI智能测评</text>
+      <text class="hero-headline">你的上岸概率\n到底有多少？</text>
+      <text class="hero-sub">输入当前复习进度，AI结合目标院校历年数据，30秒告诉你真实的上岸概率、各科短板和专属提升方案</text>
+      <view class="hero-cta-row hero-cta-row--dual">
+        <view class="hero-cta" bindtap="showForm"><text class="hero-cta-text">免费测评</text><text class="hero-cta-arrow">→</text></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="stats-section">
+    <view class="stats-intro"><text class="stats-title">为什么你需要测评？</text><text class="stats-sub">考研最大的敌人不是题目难度，而是「不知道自己差多少」</text></view>
+    <view class="stats-grid">
+      <view class="stat-card"><text class="stat-num stat-num--in">73<span class="stat-unit">%</span></text><text class="stat-label">考生高估自己水平</text><text class="stat-note">凭感觉复习导致翻车</text></view>
+      <view class="stat-card"><text class="stat-num stat-num--in">42<span class="stat-unit">分</span></text><text class="stat-label">平均短板拉低总分</text><text class="stat-note">一科拖后腿全盘皆输</text></view>
+      <view class="stat-card"><text class="stat-num stat-num--in">3.2<span class="stat-unit">倍</span></text><text class="stat-label">测评后上岸率提升</text><text class="stat-note">精准补短板效率翻倍</text></view>
+      <view class="stat-card"><text class="stat-num stat-num--in">30<span class="stat-unit">秒</span></text><text class="stat-label">生成测评报告</text><text class="stat-note">即时反馈无需等待</text></view>
+    </view>
+  </view>
+
+  <view class="why-section">
+    <view class="section-label">测评维度</view>
+    <text class="why-headline">四维雷达扫描你的上岸概率</text>
+    <view class="why-list">
+      <view class="why-item"><view class="why-num">01</view><view class="why-body"><text class="why-title">公共课竞争力评估</text><text class="why-desc">数学/英语/政治的完成率与正确率交叉分析，定位薄弱知识点</text></view></view>
+      <view class="why-item"><view class="why-num">02</view><view class="why-body"><text class="why-title">专业课匹配度分析</text><text class="why-desc">对比目标院校专业课难度与你的掌握程度，量化差距</text></view></view>
+      <view class="why-item"><view class="why-num">03</view><view class="why-body"><text class="why-title">时间投入产出比</text><text class="why-desc">根据剩余天数和日均学习时长，计算可提升空间</text></view></view>
+      <view class="why-item"><view class="why-num">04</view><view class="why-body"><text class="why-title">综合上岸概率</text><text class="why-desc">综合历年分数线+报录比+你的竞争力，输出加权概率分</text></view></view>
+    </view>
+  </view>
+
+  <view class="flow-section">
+    <view class="section-label">评估流程</view>
+    <text class="flow-headline">三步出结果</text>
+    <view class="flow-steps">
+      <view class="flow-step"><view class="flow-num">1</view><text class="flow-title">填写复习进度</text><text class="flow-desc">各科完成率、正确率、日均时长</text></view>
+      <view class="flow-conn"></view>
+      <view class="flow-step"><view class="flow-num">2</view><text class="flow-title">AI多维分析</text><text class="flow-desc">结合目标院校数据交叉对比</text></view>
+      <view class="flow-conn"></view>
+      <view class="flow-step"><view class="flow-num">3</view><text class="flow-title">输出提升方案</text><text class="flow-desc">概率分+短板分析+冲刺建议</text></view>
+    </view>
+  </view>
+
+  <view class="cta-section">
+    <view class="cta-banner">
+      <text class="cta-urgency">🔥 别等到考前才知道自己差多少</text>
+      <text class="cta-main">现在测评\n是性价比最高的投资</text>
+      <text class="cta-sub">每次更新复习进度都可以重测，持续追踪你的上岸概率变化</text>
+      <view class="cta-btn-wrap"><view class="cta-btn" bindtap="showForm"><text class="cta-btn-text">立即测评 · 消耗{{pointsConfig.generateCost}}积分</text></view></view>
+      <text class="cta-trust">已有 1,200+ 考生完成测评</text>
+    </view>
+  </view>
+  <view class="footer-safe"></view>
+</view>
+
+<view class="modal-mask {{showFormModal ? 'show' : ''}}" catchtouchmove="preventTouchMove" bindtap="hideFormModal"></view>
+<view class="modal-panel {{showFormModal ? 'show' : ''}}">
+  <view class="mp-bar"><text class="mp-title">📊 填写复习进度</text><text class="mp-close" bindtap="hideFormModal">×</text></view>
+  <scroll-view class="mp-body" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="mp-inner">
+      <view class="form-tip"><text>请如实填写当前复习情况，AI将给出最精准的评估</text></view>
+      <view class="form-item"><text class="form-label">姓名 *</text><input class="form-input" placeholder="请输入姓名" value="{{formData.name}}" bindinput="onInputChange" data-field="name" /></view>
+      <view class="form-item"><text class="form-label">所在大学</text><input class="form-input" placeholder="请输入大学" value="{{formData.university}}" bindinput="onInputChange" data-field="university" /></view>
+      <view class="form-item"><text class="form-label">当前专业</text><input class="form-input" placeholder="请输入专业" value="{{formData.major}}" bindinput="onInputChange" data-field="major" /></view>
+      <view class="form-item"><text class="form-label">目标院校 *</text><input class="form-input" placeholder="请输入目标院校" value="{{formData.targetSchool}}" bindinput="onInputChange" data-field="targetSchool" /></view>
+      <view class="form-item"><text class="form-label">目标专业 *</text><input class="form-input" placeholder="请输入目标专业" value="{{formData.targetMajor}}" bindinput="onInputChange" data-field="targetMajor" /></view>
+      <view class="form-item"><text class="form-label">日均学习时长(小时) *</text><input class="form-input" type="digit" placeholder="如：8" value="{{formData.dailyHours}}" bindinput="onInputChange" data-field="dailyHours" /></view>
+      <view class="form-item"><text class="form-label">数学完成率(%) *</text><input class="form-input" type="digit" placeholder="如：70" value="{{formData.mathProgress}}" bindinput="onInputChange" data-field="mathProgress" /></view>
+      <view class="form-item"><text class="form-label">英语完成率(%) *</text><input class="form-input" type="digit" placeholder="如：65" value="{{formData.englishProgress}}" bindinput="onInputChange" data-field="englishProgress" /></view>
+      <view class="form-item"><text class="form-label">政治完成率(%) *</text><input class="form-input" type="digit" placeholder="如：30" value="{{formData.politicsProgress}}" bindinput="onInputChange" data-field="politicsProgress" /></view>
+      <view class="form-item"><text class="form-label">专业课完成率(%) *</text><input class="form-input" type="digit" placeholder="如：50" value="{{formData.majorProgress}}" bindinput="onInputChange" data-field="majorProgress" /></view>
+      <view class="form-item"><text class="form-label">预估总分 *</text><input class="form-input" type="digit" placeholder="如：350" value="{{formData.targetScore}}" bindinput="onInputChange" data-field="targetScore" /></view>
+    </view>
+  </scroll-view>
+  <view class="mp-foot"><button class="mp-save" bindtap="submitForm">开始测评（消耗{{pointsConfig.generateCost}}积分）</button></view>
+</view>
+
+<view class="modal-mask {{showProgressModal ? 'show' : ''}}"></view>
+<view class="progress-modal modal-content {{showProgressModal ? 'show' : ''}}">
+  <view class="progress-content"><text class="p-icon">🤖</text><text class="p-title">AI 正在分析</text><text class="p-text">{{progressText}}</text><view class="p-bar"><view class="p-bar-fill" style="{{'width:'+progressPercent+'%'}}"></view></view><text class="p-percent">{{progressPercent}}%</text></view>
+</view>
+
+<!-- ========== 测评结果弹窗 ========== -->
+<view class="modal-mask {{showResultModal ? 'show' : ''}}" bindtap="hideResultModal"></view>
+<view class="modal-content result-modal {{showResultModal ? 'show' : ''}}">
+  <view class="modal-header result-header">
+    <text class="modal-title">📊 上岸概率测评报告</text>
+    <text class="modal-close" bindtap="hideResultModal">×</text>
+  </view>
+  <scroll-view class="result-body" scroll-y>
+    <view class="report-container" wx:if="{{reportContent}}">
+      <view class="report-header">
+        <text class="report-title">{{reportContent.title}}</text>
+        <text class="report-time">测评时间：{{reportContent.generateTime}}</text>
+      </view>
+      <view class="card-section" wx:if="{{reportContent.overallAnalysis}}">
+        <view class="card-sec-header">📋 综合分析</view>
+        <view class="analysis-card"><text class="ana-content">{{reportContent.overallAnalysis}}</text></view>
+      </view>
+      <view class="card-section" wx:if="{{reportContent.chanceRate}}">
+        <view class="card-sec-header">🎯 上岸概率</view>
+        <view class="chance-box">
+          <text class="chance-num">{{reportContent.chanceRate}}</text>
+          <text class="chance-label">综合上岸概率</text>
+        </view>
+      </view>
+      <view class="card-section" wx:if="{{reportContent.subjects && reportContent.subjects.length > 0}}">
+        <view class="card-sec-header">📊 各科竞争力分析</view>
+        <view class="school-card" wx:for="{{reportContent.subjects}}" wx:key="subject" wx:for-item="s">
+          <view class="sc-top"><text class="sc-name">{{s.subject}}</text><text class="sc-tag {{s.level === '强' ? 'tag-safe' : s.level === '中' ? 'tag-steady' : 'tag-challenge'}}">{{s.level}}</text></view>
+          <text class="ana-content">{{s.analysis}}</text>
+        </view>
+      </view>
+      <view class="card-section" wx:if="{{reportContent.improvements && reportContent.improvements.length > 0}}">
+        <view class="card-sec-header">📅 阶段性提升方案</view>
+        <view class="plan-card" wx:for="{{reportContent.improvements}}" wx:key="phase" wx:for-item="sp">
+          <view class="plan-top"><text class="plan-phase">{{sp.phase}}</text><text class="plan-hours">{{sp.focus}}</text></view>
+          <text class="plan-content">{{sp.plan}}</text>
+        </view>
+      </view>
+      <view class="card-section" wx:if="{{reportContent.tips}}">
+        <view class="card-sec-header">💡 时间分配建议</view>
+        <view class="analysis-card"><text class="ana-content">{{reportContent.tips}}</text></view>
+      </view>
+    </view>
+    <view class="baoyan-cta" bindtap="showContactModal">
+      <text class="cta-text">💬 想要1对1分析短板并制定冲刺方案？点击联系我们</text>
+      <text class="cta-arrow">→</text>
+    </view>
+  </scroll-view>
+</view>
+
+<view class="modal-mask {{showContactModal ? 'show' : ''}}" bindtap="hideContactModal"></view>
+<view class="modal-content contact-modal {{showContactModal ? 'show' : ''}}">
+  <view class="contact-header"><view class="contact-avatar">👨‍🏫</view><text class="contact-name">考研规划师</text><text class="contact-title">5年考研辅导经验</text></view>
+  <view class="contact-body">
+    <view class="benefit-list">
+      <view class="benefit-item"><text class="benefit-icon">🎯</text><view class="benefit-text"><text class="benefit-title">短板诊断</text><text class="benefit-desc">1对1分析你的薄弱环节</text></view></view>
+      <view class="benefit-item"><text class="benefit-icon">📅</text><view class="benefit-text"><text class="benefit-title">冲刺方案</text><text class="benefit-desc">量身定制最后阶段学习计划</text></view></view>
+    </view>
+    <view class="urgency-banner"><text class="urgency-text">⚡ 今日仅剩 {{remainingSlots}} 个免费咨询名额</text></view>
+  </view>
+  <view class="contact-footer"><button class="contact-btn" open-type="contact" bindcontact="onContact"><text class="btn-icon">💬</text><text class="btn-text">立即咨询（加微信）</text></button><text class="contact-tip">获取老师微信号</text></view>
+  <text class="modal-close contact-close" bindtap="hideContactModal">×</text>
+</view>

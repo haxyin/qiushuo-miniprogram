@@ -1,0 +1,144 @@
+<!-- 我的档案 -->
+<view class="page">
+  <!-- 加载中 -->
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <block wx:elif="{{!archive}}">
+    <!-- 无档案：空白提示 -->
+    <view class="empty-wrap">
+      <view class="empty-icon">📄</view>
+      <text class="empty-title">暂无档案</text>
+      <text class="empty-desc">管理员尚未为你上传档案信息</text>
+      <view class="empty-contact">请联系管理员上传</view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <!-- 档案内容 -->
+    <view class="archive-hero">
+      <view class="hero-badge">我的档案</view>
+      <text class="hero-title">{{archive.title}}</text>
+      <text class="hero-time" wx:if="{{archive.updateTime}}">最近更新：{{archive.updateTime}}</text>
+    </view>
+
+    <!-- 总体定位 -->
+    <view class="section" wx:if="{{archive.content.overview}}">
+      <view class="sec-head"><view class="sec-bar"></view><text class="sec-title">总体定位</text></view>
+      <view class="overview-card"><text class="overview-text">{{archive.content.overview}}</text></view>
+    </view>
+
+    <!-- 生涯规划维度 -->
+    <view class="section" wx:if="{{archive.content.dimensions.length > 0}}">
+      <view class="sec-head"><view class="sec-bar"></view><text class="sec-title">生涯规划四维体系</text></view>
+      <view class="dim-list">
+        <view class="dim-card" wx:for="{{archive.content.dimensions}}" wx:key="title">
+          <view class="dim-top">
+            <view class="dim-dot"></view>
+            <text class="dim-title">{{item.title}}</text>
+          </view>
+          <text class="dim-content">{{item.content}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 分阶段规划 -->
+    <view class="section" wx:if="{{archive.content.stages.length > 0}}">
+      <view class="sec-head"><view class="sec-bar"></view><text class="sec-title">分阶段规划</text></view>
+      <view class="stage-timeline">
+        <view class="stage-item" wx:for="{{archive.content.stages}}" wx:key="stage">
+          <view class="stage-line"><view class="stage-dot"></view><view class="stage-connector" wx:if="{{index < archive.content.stages.length - 1}}"></view></view>
+          <view class="stage-card">
+            <text class="stage-name">{{item.stage}}</text>
+            <text class="stage-goals" wx:if="{{item.goals}}">🎯 {{item.goals}}</text>
+            <text class="stage-actions" wx:if="{{item.actions}}">📌 {{item.actions}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 里程碑 -->
+    <view class="section" wx:if="{{archive.content.milestones.length > 0}}">
+      <view class="sec-head"><view class="sec-bar"></view><text class="sec-title">关键里程碑</text></view>
+      <view class="mile-list">
+        <view class="mile-item" wx:for="{{archive.content.milestones}}" wx:key="time">
+          <text class="mile-time">{{item.time}}</text>
+          <text class="mile-event">{{item.event}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 管理员上传按钮 -->
+  <view class="admin-btn-wrap" wx:if="{{isAdmin}}">
+    <view class="admin-btn" bindtap="openUploadModal">📤 上传/更新档案</view>
+  </view>
+</view>
+
+<!-- ========== 上传档案弹窗 ========== -->
+<view class="modal-mask {{showUploadModal ? 'show' : ''}}" catchtouchmove="preventTouchMove" bindtap="closeUploadModal"></view>
+<view class="modal-panel {{showUploadModal ? 'show' : ''}}">
+  <view class="mp-bar">
+    <text class="mp-title">上传档案</text>
+    <text class="mp-close" bindtap="closeUploadModal">×</text>
+  </view>
+
+  <scroll-view class="mp-body" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="mp-inner">
+      <!-- 选择用户 -->
+      <view class="form-tip"><text>选择要上传档案的用户（需先填写其信息）</text></view>
+      <view class="form-item">
+        <text class="form-label">目标用户 *</text>
+        <picker mode="selector" range="{{userList}}" range-key="nickName" bindchange="onSelectUser">
+          <view class="form-picker {{selectedIndex >= 0 ? 'selected' : ''}}">
+            <text>{{selectedIndex >= 0 ? userList[selectedIndex].nickName : '请选择用户'}}</text>
+            <text class="picker-arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">档案标题 *</text>
+        <input class="form-input" placeholder="如：张同学的大学四年生涯规划" value="{{formTitle}}" bindinput="onFormInput" data-field="formTitle" />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">总体定位</text>
+        <textarea class="form-textarea" placeholder="一句话概括该学生的生涯定位与发展方向" value="{{formOverview}}" bindinput="onFormInput" data-field="formOverview" maxlength="300" />
+      </view>
+
+      <!-- 四个维度 -->
+      <text class="form-sub-title">📐 生涯规划四维体系</text>
+      <view class="form-item" wx:for="{{dimensions}}" wx:key="title">
+        <text class="form-label">{{item.title}}</text>
+        <textarea class="form-textarea" placeholder="填写{{item.title}}的规划内容" value="{{item.content}}" bindinput="onDimensionInput" data-index="{{index}}" maxlength="500" />
+      </view>
+
+      <!-- 分阶段规划 -->
+      <text class="form-sub-title">🗓 分阶段规划</text>
+      <view class="stage-form" wx:for="{{stages}}" wx:key="stage">
+        <text class="stage-form-name">{{item.stage}}</text>
+        <input class="form-input" placeholder="阶段目标" value="{{item.goals}}" bindinput="onStageInput" data-index="{{index}}" data-field="goals" />
+        <textarea class="form-textarea" placeholder="具体行动" value="{{item.actions}}" bindinput="onStageInput" data-index="{{index}}" data-field="actions" maxlength="300" />
+      </view>
+
+      <!-- 里程碑 -->
+      <view class="mile-head">
+        <text class="form-sub-title">🏁 关键里程碑</text>
+        <text class="add-btn" bindtap="addMilestone">+ 添加</text>
+      </view>
+      <view class="mile-form" wx:for="{{milestones}}" wx:key="index">
+        <view class="mile-form-row">
+          <input class="form-input mile-input" placeholder="时间（如：大二暑假）" value="{{item.time}}" bindinput="onMilestoneInput" data-index="{{index}}" data-field="time" />
+          <text class="mile-del" bindtap="removeMilestone" data-index="{{index}}">删除</text>
+        </view>
+        <input class="form-input" placeholder="事件（如：完成第一段实习）" value="{{item.event}}" bindinput="onMilestoneInput" data-index="{{index}}" data-field="event" />
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="mp-foot">
+    <button class="mp-save" bindtap="submitUpload">确认上传</button>
+  </view>
+</view>

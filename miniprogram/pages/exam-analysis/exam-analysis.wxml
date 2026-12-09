@@ -1,0 +1,136 @@
+<!-- 专业课真题AI解析 -->
+<view class="page">
+  <view class="hero">
+    <view class="hero-bg"><image class="hero-img" mode="aspectFill" src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&h=600&fit=crop" /><view class="hero-overlay"></view></view>
+    <view class="hero-content">
+      <text class="hero-kicker">专业课真题AI解析</text>
+      <text class="hero-headline">知己知彼\n才能百战不殆</text>
+      <text class="hero-sub">每所学校的专业课都是独立命题——AI深度解析命题规律、高频考点和题型分布，让专业课不再是盲目背诵</text>
+      <view class="hero-cta-row"><view class="hero-cta" bindtap="showForm"><text class="hero-cta-text">立即解析</text><text class="hero-cta-arrow">→</text></view></view>
+    </view>
+  </view>
+
+  <view class="stats-section">
+    <view class="stats-intro"><text class="stats-title">专业课的残酷真相</text><text class="stats-sub">它是最容易拉开差距的一门</text></view>
+    <view class="stats-grid">
+      <view class="stat-card"><text class="stat-num stat-num--in">150<span class="stat-unit">分</span></text><text class="stat-label">专业课满分</text><text class="stat-note">占总分1/3</text></view>
+      <view class="stat-card"><text class="stat-num stat-num--in">80<span class="stat-unit">%</span></text><text class="stat-label">考点重复出现</text><text class="stat-note">命题有规律可循</text></view>
+      <view class="stat-card"><text class="stat-num stat-num--in">40<span class="stat-unit">分</span></text><text class="stat-label">解析后平均提分</text><text class="stat-note">精准复习事半功倍</text></view>
+      <view class="stat-card"><text class="stat-num stat-num--in">5<span class="stat-unit">天</span></text><text class="stat-label">传统分析耗时</text><text class="stat-note">AI只需30秒</text></view>
+    </view>
+  </view>
+
+  <view class="why-section">
+    <view class="section-label">解析维度</view>
+    <text class="why-headline">AI从三个维度拆解真题</text>
+    <view class="why-list">
+      <view class="why-item"><view class="why-num">01</view><view class="why-body"><text class="why-title">命题规律挖掘</text><text class="why-desc">跨年份分析题型分布、分值变化、难度趋势，揭示出题人偏好</text></view></view>
+      <view class="why-item"><view class="why-num">02</view><view class="why-body"><text class="why-title">高频考点统计</text><text class="why-desc">统计历年真题中每个知识点的出现频率，优先攻克高频考点</text></view></view>
+      <view class="why-item"><view class="why-num">03</view><view class="why-body"><text class="why-title">今年考点预测</text><text class="why-desc">基于命题规律和学术热点，预测本年度最可能出现的考点方向</text></view></view>
+    </view>
+  </view>
+
+  <view class="flow-section">
+    <view class="section-label">解析流程</view>
+    <text class="flow-headline">三步透视真题</text>
+    <view class="flow-steps">
+      <view class="flow-step"><view class="flow-num">1</view><text class="flow-title">选择目标</text><text class="flow-desc">输入报考院校、专业、科目</text></view>
+      <view class="flow-conn"></view>
+      <view class="flow-step"><view class="flow-num">2</view><text class="flow-title">AI深度解析</text><text class="flow-desc">提取考点、题型、频率数据</text></view>
+      <view class="flow-conn"></view>
+      <view class="flow-step"><view class="flow-num">3</view><text class="flow-title">输出重点清单</text><text class="flow-desc">高频考点排名+复习优先级</text></view>
+    </view>
+  </view>
+
+  <view class="cta-section">
+    <view class="cta-banner">
+      <text class="cta-urgency">📚 同样的复习时间，有人考140分有人考90分——差距就在命题规律</text>
+      <text class="cta-main">用AI透视真题\n让每一分努力都有回报</text>
+      <text class="cta-sub">每所学校每份考题都是独立命制，解析一次受益终身</text>
+      <view class="cta-btn-wrap"><view class="cta-btn" bindtap="showForm"><text class="cta-btn-text">立即解析 · 消耗{{pointsConfig.generateCost}}积分</text></view></view>
+      <text class="cta-trust">已有 900+ 考生完成真题解析</text>
+    </view>
+  </view>
+  <view class="footer-safe"></view>
+</view>
+
+<view class="modal-mask {{showFormModal ? 'show' : ''}}" catchtouchmove="preventTouchMove" bindtap="hideFormModal"></view>
+<view class="modal-panel {{showFormModal ? 'show' : ''}}">
+  <view class="mp-bar"><text class="mp-title">📚 选择目标院校</text><text class="mp-close" bindtap="hideFormModal">×</text></view>
+  <scroll-view class="mp-body" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="mp-inner">
+      <view class="form-tip"><text>AI将解析该校专业课的命题规律和高频考点</text></view>
+      <view class="form-item"><text class="form-label">姓名 *</text><input class="form-input" placeholder="请输入姓名" value="{{formData.name}}" bindinput="onInputChange" data-field="name" /></view>
+      <view class="form-item"><text class="form-label">所在大学</text><input class="form-input" placeholder="请输入大学" value="{{formData.university}}" bindinput="onInputChange" data-field="university" /></view>
+      <view class="form-item"><text class="form-label">当前专业</text><input class="form-input" placeholder="请输入专业" value="{{formData.major}}" bindinput="onInputChange" data-field="major" /></view>
+      <view class="form-item"><text class="form-label">目标院校 *</text><input class="form-input" placeholder="如：清华大学" value="{{formData.examSchool}}" bindinput="onInputChange" data-field="examSchool" /></view>
+      <view class="form-item"><text class="form-label">报考专业 *</text><input class="form-input" placeholder="如：计算机科学与技术" value="{{formData.examMajor}}" bindinput="onInputChange" data-field="examMajor" /></view>
+      <view class="form-item"><text class="form-label">考试科目 *</text><input class="form-input" placeholder="如：数据结构" value="{{formData.examSubject}}" bindinput="onInputChange" data-field="examSubject" /></view>
+      <view class="form-item"><text class="form-label">参考年份</text><picker mode="selector" range="{{yearOptions}}" bindchange="onYearChange"><view class="form-picker {{formData.examYear ? 'selected' : ''}}"><text>{{formData.examYear || '请选择参考年份'}}</text><text class="picker-arrow">▼</text></view></picker></view>
+    </view>
+  </scroll-view>
+  <view class="mp-foot"><button class="mp-save" bindtap="submitForm">开始解析（消耗{{pointsConfig.generateCost}}积分）</button></view>
+</view>
+
+<view class="modal-mask {{showProgressModal ? 'show' : ''}}"></view>
+<view class="progress-modal modal-content {{showProgressModal ? 'show' : ''}}">
+  <view class="progress-content"><text class="p-icon">🔬</text><text class="p-title">AI 正在解析</text><text class="p-text">{{progressText}}</text><view class="p-bar"><view class="p-bar-fill" style="{{'width:'+progressPercent+'%'}}"></view></view><text class="p-percent">{{progressPercent}}%</text></view>
+</view>
+
+<view class="modal-mask {{showResultModal ? 'show' : ''}}" bindtap="hideResultModal"></view>
+<view class="modal-content result-modal {{showResultModal ? 'show' : ''}}">
+  <view class="modal-header result-header"><text class="modal-title">📚 真题解析报告</text><text class="modal-close" bindtap="hideResultModal">×</text></view>
+  <scroll-view class="result-body" scroll-y>
+    <view class="report-container" wx:if="{{reportContent}}">
+      <view class="report-header"><text class="report-title">{{reportContent.title}}</text><text class="report-time">解析时间：{{reportContent.generateTime}}</text></view>
+      <view class="card-section" wx:if="{{reportContent.overallAnalysis}}">
+        <view class="card-sec-header">📋 命题规律总结</view>
+        <view class="analysis-card"><text class="ana-content">{{reportContent.overallAnalysis}}</text></view>
+      </view>
+      <view class="card-section" wx:if="{{reportContent.patterns}}">
+        <view class="card-sec-header">🔍 深度分析</view>
+        <view class="analysis-card"><text class="ana-content">{{reportContent.patterns}}</text></view>
+      </view>
+      <view class="card-section" wx:if="{{reportContent.hotPoints && reportContent.hotPoints.length > 0}}">
+        <view class="card-sec-header">🔥 高频考点 TOP{{reportContent.hotPoints.length}}</view>
+        <view class="school-card" wx:for="{{reportContent.hotPoints}}" wx:key="name" wx:for-item="hp">
+          <view class="sc-top"><text class="sc-name">TOP{{hp.rank}} {{hp.name}}</text><text class="sc-tag tag-steady">频率:{{hp.frequency || 'N/A'}}</text></view>
+          <text class="ana-content">{{hp.suggestion}}</text>
+        </view>
+      </view>
+      <view class="card-section" wx:if="{{reportContent.questionTypes && reportContent.questionTypes.length > 0}}">
+        <view class="card-sec-header">📊 题型分布</view>
+        <view class="school-card" wx:for="{{reportContent.questionTypes}}" wx:key="type" wx:for-item="qt">
+          <view class="sc-top"><text class="sc-name">{{qt.type}}</text><text class="sc-tag tag-steady">{{qt.percentage || 'N/A'}}</text></view>
+          <text class="ana-content">趋势：{{qt.trend}}</text>
+        </view>
+      </view>
+      <view class="card-section" wx:if="{{reportContent.predictions && reportContent.predictions.length > 0}}">
+        <view class="card-sec-header">🎯 今年考点预测</view>
+        <view class="plan-card" wx:for="{{reportContent.predictions}}" wx:key="topic" wx:for-item="pr">
+          <view class="plan-top"><text class="plan-phase">{{pr.topic}}</text><text class="plan-hours">概率:{{pr.probability || 'N/A'}}</text></view>
+          <text class="plan-content">{{pr.reason}}</text>
+        </view>
+      </view>
+      <view class="card-section" wx:if="{{reportContent.tips}}">
+        <view class="card-sec-header">💡 复习建议</view>
+        <view class="analysis-card"><text class="ana-content">{{reportContent.tips}}</text></view>
+      </view>
+    </view>
+    <view class="baoyan-cta" bindtap="showContactModal"><text class="cta-text">💬 想要更多专业课复习资料？点击联系我们</text><text class="cta-arrow">→</text></view>
+  </scroll-view>
+</view>
+
+<view class="modal-mask {{showContactModal ? 'show' : ''}}" bindtap="hideContactModal"></view>
+<view class="modal-content contact-modal {{showContactModal ? 'show' : ''}}">
+  <view class="contact-header"><view class="contact-avatar">👨‍🏫</view><text class="contact-name">专业课辅导老师</text><text class="contact-title">深度研究各校命题规律</text></view>
+  <view class="contact-body">
+    <view class="benefit-list">
+      <view class="benefit-item"><text class="benefit-icon">📚</text><view class="benefit-text"><text class="benefit-title">真题讲解</text><text class="benefit-desc">逐题精讲+扩展知识点</text></view></view>
+      <view class="benefit-item"><text class="benefit-icon">🎯</text><view class="benefit-text"><text class="benefit-title">考点预测</text><text class="benefit-desc">今年高频考点深度分析</text></view></view>
+    </view>
+    <view class="urgency-banner"><text class="urgency-text">⚡ 今日仅剩 {{remainingSlots}} 个免费咨询名额</text></view>
+  </view>
+  <view class="contact-footer"><button class="contact-btn" open-type="contact" bindcontact="onContact"><text class="btn-icon">💬</text><text class="btn-text">立即咨询（加微信）</text></button><text class="contact-tip">获取老师微信号</text></view>
+  <text class="modal-close contact-close" bindtap="hideContactModal">×</text>
+</view>

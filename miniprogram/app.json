@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/kaoyan/kaoyan",
+    "pages/baoyan/baoyan",
+    "pages/career-planning/career-planning",
+    "pages/assess-chance/assess-chance",
+    "pages/exam-analysis/exam-analysis",
+    "pages/mock-interview/mock-interview",
+    "pages/transfer-match/transfer-match",
+    "pages/archive/archive",
+    "pages/user/user"
+  ],
+  "tabBar": {
+    "custom": true,
+    "color": "#94a3b8",
+    "selectedColor": "#0f1729",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { 
+        "pagePath": "pages/index/index", 
+        "text": "首页",
+        "iconPath": "images/tab/home.png",
+        "selectedIconPath": "images/tab/home-active.png"
+      },
+      { 
+        "pagePath": "pages/user/user", 
+        "text": "我的",
+        "iconPath": "images/tab/user.png",
+        "selectedIconPath": "images/tab/user-active.png"
+      }
+    ]
+  },
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "求硕",
+    "navigationBarBackgroundColor": "#ffffff"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

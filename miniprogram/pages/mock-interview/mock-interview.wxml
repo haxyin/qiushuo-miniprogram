@@ -1,0 +1,135 @@
+<!-- AI模拟面试官 -->
+<view class="page">
+  <view class="hero">
+    <view class="hero-bg"><image class="hero-img" mode="aspectFill" src="https://images.unsplash.com/photo-1571260899304-425eee4c7ef2?w=800&h=600&fit=crop" /><view class="hero-overlay"></view></view>
+    <view class="hero-content">
+      <text class="hero-kicker">AI模拟面试官</text>
+      <text class="hero-headline">复试面试\n你准备好了吗？</text>
+      <text class="hero-sub">复试淘汰率高达40%——AI基于目标院校面试风格，生成真实面试题，模拟完整面试流程并实时评分</text>
+      <view class="hero-cta-row"><view class="hero-cta" bindtap="showForm"><text class="hero-cta-text">立即模拟</text><text class="hero-cta-arrow">→</text></view></view>
+    </view>
+  </view>
+
+  <view class="stats-section">
+    <view class="stats-intro"><text class="stats-title">复试面试的残酷数据</text><text class="stats-sub">一场面试决定一年的努力</text></view>
+    <view class="stats-grid">
+      <view class="stat-card"><text class="stat-num stat-num--in">40<span class="stat-unit">%</span></text><text class="stat-label">复试淘汰率</text><text class="stat-note">初试高分也可能被刷</text></view>
+      <view class="stat-card"><text class="stat-num stat-num--in">67<span class="stat-unit">%</span></text><text class="stat-label">因面试紧张发挥失常</text><text class="stat-note">缺少模拟是主因</text></view>
+      <view class="stat-card"><text class="stat-num stat-num--in">15<span class="stat-unit">min</span></text><text class="stat-label">平均面试时长</text><text class="stat-note">决定你三年命运</text></view>
+      <view class="stat-card"><text class="stat-num stat-num--in">3<span class="stat-unit">倍</span></text><text class="stat-label">模拟后通过率提升</text><text class="stat-note">多练一次多一分把握</text></view>
+    </view>
+  </view>
+
+  <view class="why-section">
+    <view class="section-label">面试特色</view>
+    <text class="why-headline">模拟真实面试，AI实时评分</text>
+    <view class="why-list">
+      <view class="why-item"><view class="why-num">01</view><view class="why-body"><text class="why-title">目标院校定制题库</text><text class="why-desc">AI根据你报考的学校和专业，生成匹配该院校风格的专业题和压力题</text></view></view>
+      <view class="why-item"><view class="why-num">02</view><view class="why-body"><text class="why-title">多维度智能评分</text><text class="why-desc">内容分+逻辑分+表达分+反应分，四项维度量化你的面试表现</text></view></view>
+      <view class="why-item"><view class="why-num">03</view><view class="why-body"><text class="why-title">不限次数反复练</text><text class="why-desc">每次生成全新题目，练到你不再紧张。面对面真人面试只能练一次</text></view></view>
+    </view>
+  </view>
+
+  <view class="flow-section">
+    <view class="section-label">面试流程</view>
+    <text class="flow-headline">三步完成全套模拟</text>
+    <view class="flow-steps">
+      <view class="flow-step"><view class="flow-num">1</view><text class="flow-title">填写目标</text><text class="flow-desc">报考院校、专业方向</text></view>
+      <view class="flow-conn"></view>
+      <view class="flow-step"><view class="flow-num">2</view><text class="flow-title">AI面试</text><text class="flow-desc">5-8道真实风格面试题</text></view>
+      <view class="flow-conn"></view>
+      <view class="flow-step"><view class="flow-num">3</view><text class="flow-title">评分报告</text><text class="flow-desc">多维度评分+改进建议</text></view>
+    </view>
+  </view>
+
+  <view class="cta-section">
+    <view class="cta-banner">
+      <text class="cta-urgency">🎤 初试只是门票，复试才是终点</text>
+      <text class="cta-main">没有模拟过的面试\n等于裸考</text>
+      <text class="cta-sub">每次模拟消耗{{pointsConfig.generateCost}}积分，可无限次重练</text>
+      <view class="cta-btn-wrap"><view class="cta-btn" bindtap="showForm"><text class="cta-btn-text">立即模拟 · 消耗{{pointsConfig.generateCost}}积分</text></view></view>
+      <text class="cta-trust">已有 600+ 考生完成模拟面试</text>
+    </view>
+  </view>
+  <view class="footer-safe"></view>
+</view>
+
+<view class="modal-mask {{showFormModal ? 'show' : ''}}" catchtouchmove="preventTouchMove" bindtap="hideFormModal"></view>
+<view class="modal-panel {{showFormModal ? 'show' : ''}}">
+  <view class="mp-bar"><text class="mp-title">🎤 面试前准备</text><text class="mp-close" bindtap="hideFormModal">×</text></view>
+  <scroll-view class="mp-body" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="mp-inner">
+      <view class="form-tip"><text>AI将根据你报考的院校风格生成面试题</text></view>
+      <view class="form-item"><text class="form-label">姓名 *</text><input class="form-input" placeholder="请输入姓名" value="{{formData.name}}" bindinput="onInputChange" data-field="name" /></view>
+      <view class="form-item"><text class="form-label">所在大学 *</text><input class="form-input" placeholder="请输入大学" value="{{formData.university}}" bindinput="onInputChange" data-field="university" /></view>
+      <view class="form-item"><text class="form-label">当前专业 *</text><input class="form-input" placeholder="请输入专业" value="{{formData.major}}" bindinput="onInputChange" data-field="major" /></view>
+      <view class="form-item"><text class="form-label">报考院校 *</text><input class="form-input" placeholder="请输入目标院校" value="{{formData.targetSchool}}" bindinput="onInputChange" data-field="targetSchool" /></view>
+      <view class="form-item"><text class="form-label">报考专业 *</text><input class="form-input" placeholder="请输入报考专业" value="{{formData.targetMajor}}" bindinput="onInputChange" data-field="targetMajor" /></view>
+      <view class="form-item"><text class="form-label">报考类型 *</text><picker mode="selector" range="{{degreeOptions}}" bindchange="onDegreeChange"><view class="form-picker {{formData.degreeType ? 'selected' : ''}}"><text>{{formData.degreeType || '请选择'}}</text><text class="picker-arrow">▼</text></view></picker></view>
+    </view>
+  </scroll-view>
+  <view class="mp-foot"><button class="mp-save" bindtap="submitForm">开始模拟面试（消耗{{pointsConfig.generateCost}}积分）</button></view>
+</view>
+
+<view class="modal-mask {{showProgressModal ? 'show' : ''}}"></view>
+<view class="progress-modal modal-content {{showProgressModal ? 'show' : ''}}">
+  <view class="progress-content"><text class="p-icon">🤖</text><text class="p-title">AI 面试官准备中</text><text class="p-text">{{progressText}}</text><view class="p-bar"><view class="p-bar-fill" style="{{'width:'+progressPercent+'%'}}"></view></view><text class="p-percent">{{progressPercent}}%</text></view>
+</view>
+
+<view class="modal-mask {{showResultModal ? 'show' : ''}}" bindtap="hideResultModal"></view>
+<view class="modal-content result-modal {{showResultModal ? 'show' : ''}}">
+  <view class="modal-header result-header"><text class="modal-title">🎤 AI模拟面试</text><text class="modal-close" bindtap="hideResultModal">×</text></view>
+  <scroll-view class="result-body" scroll-y>
+    <view class="interview-area" wx:if="{{chatStarted}}">
+      <view class="qa-list">
+        <block wx:for="{{chatMessages}}" wx:key="time">
+          <view class="qa-item {{item.role}}">
+            <text class="qa-role">{{item.role === 'system' ? '系统' : item.role === 'user' ? '我' : '面试官'}}</text>
+            <text class="qa-text">{{item.text}}</text>
+          </view>
+        </block>
+      </view>
+      <view class="qa-input-wrap" wx:if="{{currentQ && chatMessages[chatMessages.length-1].role !== 'system'}}">
+        <textarea class="qa-input" placeholder="输入你的回答..." value="{{userAnswer}}" bindinput="onAnswerInput" auto-height maxlength="500" />
+        <view class="qa-send" bindtap="submitAnswer"><text>发送</text></view>
+      </view>
+    </view>
+    <view class="report-container" wx:if="{{interviewDone && reportContent}}">
+      <view class="report-header"><text class="report-title">{{reportContent.title}}</text><text class="report-time">面试时间：{{reportContent.generateTime}}</text></view>
+      <view class="card-section" wx:if="{{reportContent.overallAnalysis}}">
+        <view class="card-sec-header">📋 面试综合评价</view>
+        <view class="analysis-card"><text class="ana-content">{{reportContent.overallAnalysis}}</text></view>
+      </view>
+      <view class="card-section" wx:if="{{reportContent.scoring}}">
+        <view class="card-sec-header">📊 多维度评分</view>
+        <view class="stats-grid">
+          <view class="stat-card"><text class="stat-num">{{reportContent.scoring.content || 'N/A'}}</text><text class="stat-label">内容分</text></view>
+          <view class="stat-card"><text class="stat-num">{{reportContent.scoring.logic || 'N/A'}}</text><text class="stat-label">逻辑分</text></view>
+          <view class="stat-card"><text class="stat-num">{{reportContent.scoring.expression || 'N/A'}}</text><text class="stat-label">表达分</text></view>
+          <view class="stat-card"><text class="stat-num">{{reportContent.scoring.reaction || 'N/A'}}</text><text class="stat-label">反应分</text></view>
+        </view>
+      </view>
+      <view class="card-section" wx:if="{{reportContent.improvements && reportContent.improvements.length > 0}}">
+        <view class="card-sec-header">💡 改进建议</view>
+        <view class="plan-card" wx:for="{{reportContent.improvements}}" wx:key="*this" wx:for-item="imp">
+          <text class="plan-content">{{imp}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="baoyan-cta" bindtap="showContactModal"><text class="cta-text">💬 想要1对1真人模拟面试指导？点击联系我们</text><text class="cta-arrow">→</text></view>
+  </scroll-view>
+</view>
+
+<view class="modal-mask {{showContactModal ? 'show' : ''}}" bindtap="hideContactModal"></view>
+<view class="modal-content contact-modal {{showContactModal ? 'show' : ''}}">
+  <view class="contact-header"><view class="contact-avatar">👨‍🏫</view><text class="contact-name">面试指导老师</text><text class="contact-title">曾任多所高校面试评委</text></view>
+  <view class="contact-body">
+    <view class="benefit-list">
+      <view class="benefit-item"><text class="benefit-icon">🎯</text><view class="benefit-text"><text class="benefit-title">面试诊断</text><text class="benefit-desc">1对1视频模拟+评委级点评</text></view></view>
+      <view class="benefit-item"><text class="benefit-icon">📝</text><view class="benefit-text"><text class="benefit-title">话术模板</text><text class="benefit-desc">常见面试题答题框架</text></view></view>
+    </view>
+    <view class="urgency-banner"><text class="urgency-text">⚡ 今日仅剩 {{remainingSlots}} 个免费咨询名额</text></view>
+  </view>
+  <view class="contact-footer"><button class="contact-btn" open-type="contact" bindcontact="onContact"><text class="btn-icon">💬</text><text class="btn-text">立即咨询（加微信）</text></button><text class="contact-tip">获取老师微信号</text></view>
+  <text class="modal-close contact-close" bindtap="hideContactModal">×</text>
+</view>

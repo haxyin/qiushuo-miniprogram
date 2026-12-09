@@ -1,0 +1,9 @@
+{
+  "name": "archive",
+  "version": "1.0.0",
+  "description": "我的档案云函数（含管理员权限）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
